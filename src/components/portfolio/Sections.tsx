@@ -519,14 +519,20 @@ export function Sections() {
                   {cert.issued && <span>{cert.issued}</span>}
                   {cert.note && <span>{cert.note}</span>}
                   {cert.credential && (
-                    <a
-                      href={cert.credential}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="credential-link"
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="credential-toggle min-h-10 rounded-none"
                     >
-                      Show credential
-                    </a>
+                      <a
+                        href={cert.credential}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                        Show credential
+                      </a>
+                    </Button>
                   )}
                   {cert.image ? (
                     <Button

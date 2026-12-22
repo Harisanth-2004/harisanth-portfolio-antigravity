@@ -1296,6 +1296,7 @@ main p:not(.t-meta) {
   grid-column: 2;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem 1rem;
   color: var(--muted-foreground);
   font-family: var(--font-mono);
@@ -1304,7 +1305,10 @@ main p:not(.t-meta) {
 }
 .credential-toggle {
   gap: 0.5rem;
+  min-width: 10.25rem;
+  justify-content: center;
   white-space: nowrap;
+  color: var(--foreground);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0;
