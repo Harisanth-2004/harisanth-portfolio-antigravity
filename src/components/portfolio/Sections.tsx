@@ -528,41 +528,43 @@ export function Sections() {
                 <div className="credential-meta">
                   {cert.issued && <span>{cert.issued}</span>}
                   {cert.note && <span>{cert.note}</span>}
-                  {cert.image ? (
-                    <button
-                      type="button"
-                      onClick={() => setActiveCredential(cert)}
-                      aria-label={`Preview ${cert.name} certificate`}
-                      className="credential-preview"
-                    >
-                      <img
-                        src={cert.image}
-                        alt={`${cert.name} preview`}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  ) : cert.credential ? (
-                    <button
-                      type="button"
-                      onClick={() => setActiveCredential(cert)}
-                      aria-label={`Preview ${cert.name} credential PDF`}
-                      className="credential-preview credential-preview-pdf"
-                    >
-                      <FileText size={14} aria-hidden="true" />
-                      <span>PDF</span>
-                    </button>
-                  ) : null}
                   {hasPreview ? (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => setActiveCredential(cert)}
-                      className="credential-toggle min-h-10 rounded-none"
-                    >
-                      <Eye size={14} aria-hidden="true" />
-                      Show credential
-                    </Button>
+                    <div className="credential-actions">
+                      {cert.image ? (
+                        <button
+                          type="button"
+                          onClick={() => setActiveCredential(cert)}
+                          aria-label={`Preview ${cert.name} certificate`}
+                          className="credential-preview"
+                        >
+                          <img
+                            src={cert.image}
+                            alt={`${cert.name} preview`}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setActiveCredential(cert)}
+                          aria-label={`Preview ${cert.name} credential PDF`}
+                          className="credential-preview credential-preview-pdf"
+                        >
+                          <FileText size={14} aria-hidden="true" />
+                          <span>PDF</span>
+                        </button>
+                      )}
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setActiveCredential(cert)}
+                        className="credential-toggle min-h-10 rounded-none"
+                      >
+                        <Eye size={14} aria-hidden="true" />
+                        Show credential
+                      </Button>
+                    </div>
                   ) : null}
                 </div>
               </article>
