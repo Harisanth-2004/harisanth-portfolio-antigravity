@@ -186,6 +186,68 @@ export function Hero() {
     return () => media.revert();
   }, [mode, ready]);
 
+  useEffect(() => {
+    const el = root.current;
+    if (!ready || !el || mode === "neutral" || prefersReducedMotion()) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const show = el.querySelector(`[data-layer=${mode}]`) as HTMLElement | null;
+    if (!show) return;
+
+    const backEls = show.querySelectorAll(".hero-mega-word, .hero-tagline");
+    const portraitImgs = show.querySelectorAll(".hero-portrait img");
+    const light = { x: 50, y: 42 };
+
+    const backX = gsap.quickTo(backEls, "x", { duration: 0.7, ease: "power3.out" });
+    const backY = gsap.quickTo(backEls, "y", { duration: 0.7, ease: "power3.out" });
+    const imgX = gsap.quickTo(portraitImgs, "x", { duration: 0.6, ease: "power3.out" });
+    const imgY = gsap.quickTo(portraitImgs, "y", { duration: 0.6, ease: "power3.out" });
+    const lightX = gsap.quickTo(light, "x", {
+      duration: 0.75,
+      ease: "power3.out",
+      onUpdate: () => el.style.setProperty("--hero-mx", `${light.x.toFixed(2)}%`),
+    });
+    const lightY = gsap.quickTo(light, "y", {
+      duration: 0.75,
+      ease: "power3.out",
+      onUpdate: () => el.style.setProperty("--hero-my", `${light.y.toFixed(2)}%`),
+    });
+
+    const onMove = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const nx = (px - 0.5) * 2;
+      const ny = (py - 0.5) * 2;
+
+      backX(nx * -14);
+      backY(ny * -8);
+      imgX(nx * 18);
+      imgY(ny * 10);
+      lightX(px * 100);
+      lightY(py * 100);
+    };
+
+    const onLeave = () => {
+      backX(0);
+      backY(0);
+      imgX(0);
+      imgY(0);
+      lightX(50);
+      lightY(42);
+    };
+
+    el.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerleave", onLeave, { passive: true });
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      gsap.set([...backEls, ...portraitImgs], { clearProps: "x,y" });
+      el.style.removeProperty("--hero-mx");
+      el.style.removeProperty("--hero-my");
+    };
+  }, [mode, ready]);
+
   const eng = CONTENT.eng;
   const mgmt = CONTENT.mgmt;
 

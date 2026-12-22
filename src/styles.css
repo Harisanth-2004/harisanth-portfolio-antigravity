@@ -1704,28 +1704,15 @@ main p:not(.t-meta) {
 /* Landing page inspired by the supplied hero study: oversized name, centered
    portrait, and a compact information strip anchored to the bottom edge. */
 .portfolio-hero:not(.portfolio-cover) {
+  --hero-mx: 50%;
+  --hero-my: 42%;
   isolation: isolate;
   height: 100svh;
   min-height: 640px;
   max-height: none;
   background:
-    radial-gradient(ellipse 68% 58% at 50% 44%, color-mix(in oklab, var(--surface) 88%, transparent) 0%, transparent 66%),
+    radial-gradient(560px circle at var(--hero-mx) var(--hero-my), color-mix(in oklab, var(--signal) 7%, var(--surface) 90%) 0%, transparent 72%),
     var(--background);
-}
-.portfolio-hero:not(.portfolio-cover)::before {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  content: "";
-  opacity: 0.72;
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
-    transparent 0
-  );
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 76% 70% at 50% 45%, #000 18%, transparent 82%);
 }
 .portfolio-hero:not(.portfolio-cover)::after {
   position: absolute;
@@ -1733,15 +1720,12 @@ main p:not(.t-meta) {
   z-index: 0;
   pointer-events: none;
   content: "";
-  opacity: 0.045;
+  opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
-:root[data-theme="dark"] .portfolio-hero:not(.portfolio-cover)::before {
-  opacity: 0.55;
-}
 :root[data-theme="dark"] .portfolio-hero:not(.portfolio-cover)::after {
-  opacity: 0.065;
+  opacity: 0.06;
 }
 .hero-name-layer {
   position: absolute;
