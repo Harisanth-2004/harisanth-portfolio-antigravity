@@ -230,28 +230,29 @@ export function Sections() {
       () => {
         if (prefersReducedMotion()) return;
         const context = gsap.context(() => {
-          gsap.utils
+          const targets = gsap.utils
             .toArray<HTMLElement>("[data-reveal]")
-            .forEach((element) => {
-              if (element.getBoundingClientRect().top < window.innerHeight)
-                return;
-              gsap.fromTo(
-                element,
-                { y: 5, opacity: 0.94 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.32,
-                  ease: "power3.out",
-                  clearProps: "transform,opacity",
-                  scrollTrigger: {
-                    trigger: element,
-                    start: "top 96%",
-                    once: true,
-                  },
-                },
-              );
-            });
+            .filter((el) => el.getBoundingClientRect().top >= window.innerHeight * 0.96);
+
+          gsap.set(targets, { y: 18, opacity: 0, scale: 0.988 });
+
+          ScrollTrigger.batch(targets, {
+            start: "top 89%",
+            once: true,
+            interval: 0.08,
+            batchMax: 4,
+            onEnter: (batch) => {
+              gsap.to(batch, {
+                y: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 0.62,
+                ease: "expo.out",
+                stagger: 0.055,
+                clearProps: "transform,opacity",
+              });
+            },
+          });
         }, root);
         return () => context.revert();
       },

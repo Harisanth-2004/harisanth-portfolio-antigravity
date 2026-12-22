@@ -1704,7 +1704,7 @@ main p:not(.t-meta) {
 @media (min-width: 1024px) {
   .hero-name-layer { transform: translateX(10.5vw); }
   .hero-portrait-eng,
-  .hero-portrait-mgmt { transform: translateX(calc(-50% + 13vw)); }
+  .hero-portrait-mgmt { transform: translateX(calc(-50% + 16vw)); }
 }
 @media (max-width: 639px) {
   .portfolio-hero:not(.portfolio-cover) { min-height: 36rem; }

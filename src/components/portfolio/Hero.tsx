@@ -87,11 +87,27 @@ export function Hero() {
             {
               opacity: 1,
               x: 0,
-              duration: first.current ? 0.26 : 0.24,
+              duration: first.current ? 0.28 : 0.26,
               ease: "power2.out",
             },
             first.current ? 0.08 : 0,
           );
+          const staggerEls = show.querySelectorAll("[data-stagger]");
+          if (staggerEls.length) {
+            tl.fromTo(
+              staggerEls,
+              { y: 12, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.48,
+                stagger: 0.055,
+                ease: "expo.out",
+                clearProps: "transform,opacity",
+              },
+              first.current ? 0.14 : 0.06,
+            );
+          }
           if (intro) {
             tl.to(
               title,
@@ -125,34 +141,36 @@ export function Hero() {
             );
           } else if (!reduce) {
             gsap.to(show.querySelectorAll(".hero-name-layer"), {
-              y: -78,
+              y: -92,
+              scale: 1.035,
               ease: "none",
               scrollTrigger: {
                 trigger: root.current,
                 start: "top top",
                 end: "bottom top",
-                scrub: 0.35,
+                scrub: 0.65,
               },
             });
             gsap.to(show.querySelectorAll(".hero-portrait-eng, .hero-portrait-mgmt"), {
-              y: -24,
+              y: -26,
+              scale: 1.018,
               ease: "none",
               scrollTrigger: {
                 trigger: root.current,
                 start: "top top",
                 end: "bottom top",
-                scrub: 0.35,
+                scrub: 0.65,
               },
             });
             gsap.to(show.querySelectorAll(".hero-hud"), {
-              y: -16,
-              autoAlpha: 0.15,
+              y: -18,
+              autoAlpha: 0,
               ease: "none",
               scrollTrigger: {
                 trigger: root.current,
                 start: "top top",
-                end: "65% top",
-                scrub: 0.3,
+                end: "55% top",
+                scrub: 0.5,
               },
             });
           }
