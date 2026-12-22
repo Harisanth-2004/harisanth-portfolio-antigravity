@@ -313,6 +313,10 @@ export function Hero() {
       >
         <div className="hero-name-layer hero-name-back" aria-hidden="true">
           <span className="hero-mega-word">HARISANTH<span className="text-signal">.</span></span>
+          <p className="hero-tagline">
+            Manager shaped by engineering background: I began noticing the people,
+            projects and resources behind every technical outcome.
+          </p>
         </div>
         <Schematic variant="graph" className="management-graph" />
         <figure aria-hidden="true" className="hero-portrait hero-portrait-mgmt">

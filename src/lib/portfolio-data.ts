@@ -47,9 +47,8 @@ const ABOUT = {
     ],
   },
   mgmt: {
-    lede: "Manager shaped by engineering background: I began noticing the people, projects and resources behind every technical outcome.",
+    lede: "Coordinating projects and student programmes taught me that good outcomes depend on people, budgets, suppliers and timelines as much as the idea itself.",
     body: [
-      "Coordinating projects and student programmes taught me that good outcomes depend on people, budgets, suppliers and timelines as much as the idea itself.",
       "That perspective draws me to marketing, where customer understanding and thoughtful resource allocation can shape stronger brand decisions.",
     ],
   },

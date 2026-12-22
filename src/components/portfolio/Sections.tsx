@@ -34,6 +34,12 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
   CONTENT,
   PERSON,
   type Mode,
@@ -210,9 +216,14 @@ export function Sections() {
     eng: [],
     mgmt: [],
   });
-  const [openCredentials, setOpenCredentials] = useState<
-    Record<Mode, string[]>
-  >({ eng: [], mgmt: [] });
+  const [activeCredential, setActiveCredential] = useState<{
+    name: string;
+    issuer: string;
+    issued?: string;
+    note?: string;
+    image?: string;
+    credential?: string;
+  } | null>(null);
   const [openReports, setOpenReports] = useState<Record<Mode, string[]>>({
     eng: [],
     mgmt: [],
@@ -502,8 +513,7 @@ export function Sections() {
         </div>
         <div id="credentials-list" className="credentials-list">
           {c.certifications.map((cert, index) => {
-            const isOpen = openCredentials[selected].includes(cert.name);
-            const imageId = `credential-image-${selected}-${index}`;
+            const hasPreview = Boolean(cert.image || cert.credential);
             return (
               <article key={cert.name} className="credential-row">
                 <span className="credential-index" aria-hidden="true">
@@ -518,65 +528,43 @@ export function Sections() {
                 <div className="credential-meta">
                   {cert.issued && <span>{cert.issued}</span>}
                   {cert.note && <span>{cert.note}</span>}
-                  {cert.credential && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="credential-toggle min-h-10 rounded-none"
-                    >
-                      <a
-                        href={cert.credential}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <ArrowUpRight size={14} aria-hidden="true" />
-                        Show credential
-                      </a>
-                    </Button>
-                  )}
                   {cert.image ? (
-                    <Button
+                    <button
                       type="button"
-                      variant="outline"
-                      aria-expanded={isOpen}
-                      aria-controls={imageId}
-                      onClick={() =>
-                        setOpenCredentials((previous) => ({
-                          ...previous,
-                          [selected]: isOpen
-                            ? previous[selected].filter(
-                                (name) => name !== cert.name,
-                              )
-                            : [...previous[selected], cert.name],
-                        }))
-                      }
-                      className="credential-toggle min-h-10 rounded-none"
+                      onClick={() => setActiveCredential(cert)}
+                      aria-label={`Preview ${cert.name} certificate`}
+                      className="credential-preview"
                     >
-                      {isOpen ? (
-                        <EyeOff size={14} aria-hidden="true" />
-                      ) : (
-                        <Eye size={14} aria-hidden="true" />
-                      )}
-                      {isOpen ? "Hide credential" : "Show credential"}
-                    </Button>
-                  ) : null}
-                </div>
-                {cert.image && (
-                  <div
-                    id={imageId}
-                    className="credential-image-wrap"
-                    hidden={!isOpen}
-                  >
-                    {isOpen && (
                       <img
                         src={cert.image}
-                        alt={`${cert.name} certificate issued by ${cert.issuer}`}
+                        alt={`${cert.name} preview`}
                         loading="lazy"
                         decoding="async"
                       />
-                    )}
-                  </div>
-                )}
+                    </button>
+                  ) : cert.credential ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveCredential(cert)}
+                      aria-label={`Preview ${cert.name} credential PDF`}
+                      className="credential-preview credential-preview-pdf"
+                    >
+                      <FileText size={14} aria-hidden="true" />
+                      <span>PDF</span>
+                    </button>
+                  ) : null}
+                  {hasPreview ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setActiveCredential(cert)}
+                      className="credential-toggle min-h-10 rounded-none"
+                    >
+                      <Eye size={14} aria-hidden="true" />
+                      Show credential
+                    </Button>
+                  ) : null}
+                </div>
               </article>
             );
           })}
@@ -1709,6 +1697,63 @@ export function Sections() {
           Back to top <ArrowUpRight />
         </Button>
       </footer>
+
+      <Dialog
+        open={Boolean(activeCredential)}
+        onOpenChange={(open) => {
+          if (!open) setActiveCredential(null);
+        }}
+      >
+        <DialogContent className="max-w-4xl rounded-none border-border bg-background p-4 sm:p-6">
+          {activeCredential && (
+            <>
+              <DialogHeader className="pr-10 text-left">
+                <DialogTitle className="font-grotesk text-xl font-medium tracking-tight">
+                  {activeCredential.name}
+                </DialogTitle>
+                <p className="t-meta text-muted-foreground">
+                  {activeCredential.issuer}
+                  {activeCredential.issued ? ` · ${activeCredential.issued}` : ""}
+                </p>
+              </DialogHeader>
+              {activeCredential.image ? (
+                <div className="mt-2 overflow-hidden border border-border bg-surface p-2 sm:p-3">
+                  <img
+                    src={activeCredential.image}
+                    alt={`${activeCredential.name} certificate issued by ${activeCredential.issuer}`}
+                    className="mx-auto block max-h-[75svh] w-full object-contain"
+                  />
+                </div>
+              ) : activeCredential.credential ? (
+                <div className="mt-2 space-y-3">
+                  <div className="overflow-hidden border border-border bg-surface">
+                    <iframe
+                      src={activeCredential.credential}
+                      title={`${activeCredential.name} credential`}
+                      className="h-[72svh] w-full bg-white"
+                    />
+                  </div>
+                  <div className="flex justify-end">
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="min-h-10 rounded-none"
+                    >
+                      <a
+                        href={activeCredential.credential}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Open in new tab <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

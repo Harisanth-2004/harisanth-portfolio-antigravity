@@ -1313,6 +1313,40 @@ main p:not(.t-meta) {
   font-size: 0.75rem;
   letter-spacing: 0;
 }
+.credential-preview {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.25rem;
+  height: 2.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-expo), transform 0.2s var(--ease-expo);
+}
+.credential-preview:hover {
+  border-color: var(--signal);
+  transform: translateY(-1px);
+}
+.credential-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.credential-preview-pdf {
+  gap: 0.3rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+}
+.credential-preview-pdf:hover {
+  color: var(--foreground);
+}
 .credential-link {
   color: var(--signal);
   text-decoration: underline;
@@ -1625,13 +1659,24 @@ main p:not(.t-meta) {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: clamp(5rem, 11.5vh, 7rem) 1vw 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(4.25rem, 8.5vh, 5.25rem) 1.5rem 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
   will-change: transform;
+}
+.hero-tagline {
+  max-width: 60ch;
+  margin-top: clamp(0.55rem, 1.2vh, 0.9rem);
+  color: var(--muted-foreground);
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 1vw, 0.96rem);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
 }
 .hero-name-back { z-index: 1; }
 .hero-name-front {
