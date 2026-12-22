@@ -222,6 +222,7 @@ export function Navigator() {
       </header>
       <nav
         aria-label="Portfolio sections"
+        data-hidden={active === "hero" ? "true" : undefined}
         className="portfolio-desktop-index fixed bottom-10 left-[5vw] z-40 hidden w-44 lg:block"
       >
         <p className="t-meta mb-4 text-muted-foreground">

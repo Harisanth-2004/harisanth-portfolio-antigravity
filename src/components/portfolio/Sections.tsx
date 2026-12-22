@@ -710,6 +710,16 @@ export function Sections() {
                         event using my phone.
                       </AccordionContent>
                     </AccordionItem>
+                    <AccordionItem value="christmas-program" className="border-t border-border">
+                      <AccordionTrigger className="min-h-12 gap-4 py-3 text-left text-sm hover:no-underline">
+                        Christmas Program
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-3 text-sm leading-relaxed text-muted-foreground">
+                        Organised the campus Christmas program and handled full
+                        media coverage for the entire event as part of the PGDM
+                        media team.
+                      </AccordionContent>
+                    </AccordionItem>
                   </Accordion>
                 )}
             </article>
