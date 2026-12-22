@@ -1734,7 +1734,7 @@ main p:not(.t-meta) {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: clamp(4.25rem, 8.5vh, 5.25rem) 1.5rem 0;
+  padding: clamp(5.25rem, 11.5vh, 7.25rem) 1.5rem 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
