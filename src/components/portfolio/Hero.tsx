@@ -123,6 +123,38 @@ export function Hero() {
                 },
               },
             );
+          } else if (!reduce) {
+            gsap.to(show.querySelectorAll(".hero-name-layer"), {
+              y: -78,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root.current,
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.35,
+              },
+            });
+            gsap.to(show.querySelectorAll(".hero-portrait-eng, .hero-portrait-mgmt"), {
+              y: -24,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root.current,
+                start: "top top",
+                end: "bottom top",
+                scrub: 0.35,
+              },
+            });
+            gsap.to(show.querySelectorAll(".hero-hud"), {
+              y: -16,
+              autoAlpha: 0.15,
+              ease: "none",
+              scrollTrigger: {
+                trigger: root.current,
+                start: "top top",
+                end: "65% top",
+                scrub: 0.3,
+              },
+            });
           }
         }, root);
         first.current = false;
@@ -248,7 +280,7 @@ export function Hero() {
               <span className="hero-cta-short">PGDM →</span>
             </HeroCta>
           </div>
-          <a href="#education" onClick={(event) => { event.preventDefault(); scrollToSection("education"); }} className="hero-scroll-cue" aria-label="Scroll to education">
+          <a href="#about" onClick={(event) => { event.preventDefault(); scrollToSection("about"); }} className="hero-scroll-cue" aria-label="Scroll to introduction">
             <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
           </a>
         </div>
@@ -307,7 +339,7 @@ export function Hero() {
               <span className="hero-cta-short">← B.Tech</span>
             </HeroCta>
           </div>
-          <a href="#education" onClick={(event) => { event.preventDefault(); scrollToSection("education"); }} className="hero-scroll-cue" aria-label="Scroll to education">
+          <a href="#about" onClick={(event) => { event.preventDefault(); scrollToSection("about"); }} className="hero-scroll-cue" aria-label="Scroll to introduction">
             <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
           </a>
         </div>

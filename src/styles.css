@@ -1618,32 +1618,34 @@ main p:not(.t-meta) {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
-  padding: 0 1vw 21vh;
+  padding: clamp(4.25rem, 11vh, 6.75rem) 1vw 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
+  will-change: transform;
 }
 .hero-name-back { z-index: 1; }
 .hero-name-front {
   z-index: 3;
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 53%, #000 68%, #000 100%);
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 46%);
 }
 .hero-mega-word {
   display: block;
   color: var(--foreground);
   font-family: var(--font-grotesk);
-  font-size: clamp(5.4rem, 13vw, 14.2rem);
+  font-size: clamp(4.6rem, 13.5vw, 14.5rem);
   font-weight: 650;
-  line-height: 0.82;
-  letter-spacing: -0.085em;
+  line-height: 0.86;
+  letter-spacing: -0.075em;
   white-space: nowrap;
   animation: heroWordIn 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 .hero-mega-word-outline {
   color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklab, var(--foreground) 30%, transparent);
+  -webkit-text-stroke: 1.15px color-mix(in oklab, var(--foreground) 24%, transparent);
 }
 .hero-portrait-eng,
 .hero-portrait-mgmt {
@@ -1655,6 +1657,11 @@ main p:not(.t-meta) {
   height: min(84svh, 760px);
   aspect-ratio: 1156 / 1360;
   transform: translateX(-50%);
+  will-change: transform;
+}
+.hero-portrait-eng img,
+.hero-portrait-mgmt img {
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
 }
 .portfolio-hero .hero-hud {
   z-index: 4;
@@ -1668,7 +1675,7 @@ main p:not(.t-meta) {
   align-items: end;
   gap: 0.45rem 2rem;
   padding: clamp(1.5rem, 3vw, 2.6rem) clamp(1.5rem, 5vw, 4.5rem);
-  background: linear-gradient(to top, color-mix(in oklab, var(--background) 98%, transparent) 10%, color-mix(in oklab, var(--background) 72%, transparent) 58%, transparent 100%);
+  background: linear-gradient(to top, var(--background) 0%, color-mix(in oklab, var(--background) 68%, transparent) 48%, transparent 100%);
 }
 .hero-hud-kicker { grid-area: kicker; margin: 0; }
 .portfolio-hero .hero-hud-lead {
@@ -1700,10 +1707,12 @@ main p:not(.t-meta) {
   .hero-portrait-mgmt { transform: translateX(calc(-50% + 11vw)); }
 }
 @media (max-width: 639px) {
-  .portfolio-hero:not(.portfolio-cover) { min-height: 33rem; }
+  .portfolio-hero:not(.portfolio-cover) { min-height: 36rem; }
   .portfolio-hero:not(.portfolio-cover)::before { opacity: 0.25; }
-  .hero-name-layer { align-items: center; padding: 0 1vw 9rem; }
-  .hero-mega-word { font-size: clamp(3.35rem, 12.1vw, 5.3rem); letter-spacing: -0.08em; }
+  .hero-name-layer { align-items: flex-start; padding: 5.25rem 1vw 0; }
+  .hero-mega-word { font-size: clamp(3.35rem, 15.5vw, 5.4rem); letter-spacing: -0.07em; }
+  .hero-portrait-eng,
+  .hero-portrait-mgmt { height: 64svh; }
   .portfolio-hero .hero-hud {
     left: 0;
     width: 100%;
@@ -1711,12 +1720,10 @@ main p:not(.t-meta) {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.55rem;
     padding: 1.25rem 1.25rem 1.5rem;
-    background: linear-gradient(to top, var(--background) 74%, color-mix(in oklab, var(--background) 78%, transparent), transparent);
+    background: linear-gradient(to top, var(--background) 62%, color-mix(in oklab, var(--background) 72%, transparent), transparent);
   }
   .portfolio-hero .hero-hud-lead { font-size: 0.95rem; }
   .hero-scroll-cue { display: none; }
-  .hero-portrait-eng,
-  .hero-portrait-mgmt { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-mega-word { animation: none; }
