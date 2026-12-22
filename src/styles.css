@@ -1620,7 +1620,7 @@ main p:not(.t-meta) {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(4.25rem, 11vh, 6.75rem) 1vw 0;
+  padding: clamp(5rem, 11.5vh, 7rem) 1vw 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -1629,8 +1629,8 @@ main p:not(.t-meta) {
 .hero-name-back { z-index: 1; }
 .hero-name-front {
   z-index: 3;
-  opacity: 0.55;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 46%);
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 44%);
 }
 .hero-mega-word {
   display: block;
@@ -1654,36 +1654,36 @@ main p:not(.t-meta) {
   left: 50%;
   right: auto;
   width: auto;
-  height: min(84svh, 760px);
+  height: min(74svh, 660px);
   aspect-ratio: 1156 / 1360;
   transform: translateX(-50%);
   will-change: transform;
 }
 .hero-portrait-eng img,
 .hero-portrait-mgmt img {
-  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
 }
 .portfolio-hero .hero-hud {
   z-index: 4;
-  inset: auto 0 0 24%;
+  inset: auto 0 0 21%;
   display: grid;
-  width: 76%;
+  width: 79%;
   height: auto;
   grid-template-areas: "kicker scroll" "lead scroll" "actions scroll";
   grid-template-columns: minmax(0, 1fr) auto;
   align-content: end;
   align-items: end;
   gap: 0.45rem 2rem;
-  padding: clamp(1.5rem, 3vw, 2.6rem) clamp(1.5rem, 5vw, 4.5rem);
-  background: linear-gradient(to top, var(--background) 0%, color-mix(in oklab, var(--background) 68%, transparent) 48%, transparent 100%);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 4.5vw, 4rem);
+  background: linear-gradient(to top, var(--background) 8%, color-mix(in oklab, var(--background) 78%, transparent) 52%, transparent 100%);
 }
 .hero-hud-kicker { grid-area: kicker; margin: 0; }
 .portfolio-hero .hero-hud-lead {
   grid-area: lead;
-  max-width: 41ch;
+  max-width: 31ch;
   margin: 0;
   color: var(--foreground);
-  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  font-size: clamp(0.95rem, 1.08vw, 1.08rem);
   line-height: 1.5;
 }
 .hero-hud-actions { grid-area: actions; margin-top: 0.45rem; }
@@ -1702,9 +1702,9 @@ main p:not(.t-meta) {
 .hero-scroll-arrow { color: var(--signal); font-size: 1.2rem; }
 .management-graph { opacity: 0.12; }
 @media (min-width: 1024px) {
-  .hero-name-layer { transform: translateX(11vw); }
+  .hero-name-layer { transform: translateX(10.5vw); }
   .hero-portrait-eng,
-  .hero-portrait-mgmt { transform: translateX(calc(-50% + 11vw)); }
+  .hero-portrait-mgmt { transform: translateX(calc(-50% + 13vw)); }
 }
 @media (max-width: 639px) {
   .portfolio-hero:not(.portfolio-cover) { min-height: 36rem; }
