@@ -1315,6 +1315,62 @@ main p:not(.t-meta) {
     justify-content: flex-end;
   }
 }
+.credentials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
+  gap: 1.25rem;
+}
+.credential-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--surface) 44%, transparent);
+  transition: border-color 0.25s var(--ease-expo);
+}
+.credential-card:hover {
+  border-color: color-mix(in oklab, var(--signal) 48%, var(--border));
+}
+.credential-card-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0.65rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+.credential-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  background: #fff;
+  transition: transform 0.35s var(--ease-expo);
+}
+.credential-card-media:hover img {
+  transform: scale(1.02);
+}
+.credential-card-media-empty {
+  display: grid;
+  place-items: center;
+  cursor: default;
+}
+.credential-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.25rem;
+}
+.credential-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+}
 .credential-toggle {
   gap: 0.5rem;
   min-width: 10.25rem;
@@ -1700,10 +1756,10 @@ main p:not(.t-meta) {
   display: block;
   color: var(--foreground);
   font-family: var(--font-grotesk);
-  font-size: clamp(4.6rem, 13.5vw, 14.5rem);
+  font-size: clamp(3.3rem, 8.8vw, 8.75rem);
   font-weight: 650;
-  line-height: 0.86;
-  letter-spacing: -0.075em;
+  line-height: 0.88;
+  letter-spacing: -0.07em;
   white-space: nowrap;
   animation: heroWordIn 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
@@ -1781,8 +1837,8 @@ main p:not(.t-meta) {
 @media (max-width: 639px) {
   .portfolio-hero:not(.portfolio-cover) { min-height: 36rem; }
   .portfolio-hero:not(.portfolio-cover)::before { opacity: 0.25; }
-  .hero-name-layer { align-items: flex-start; padding: 5.25rem 1vw 0; }
-  .hero-mega-word { font-size: clamp(3.35rem, 15.5vw, 5.4rem); letter-spacing: -0.07em; }
+  .hero-name-layer { align-items: center; padding: 4.75rem 1rem 0; }
+  .hero-mega-word { font-size: clamp(2.65rem, 11.5vw, 4.1rem); letter-spacing: -0.065em; }
   .hero-portrait-eng,
   .hero-portrait-mgmt { height: 64svh; }
   .portfolio-hero .hero-hud {

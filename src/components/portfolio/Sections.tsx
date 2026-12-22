@@ -511,50 +511,44 @@ export function Sections() {
             LinkedIn profile <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
-        <div id="credentials-list" className="credentials-list">
+        <div id="credentials-list" className="credentials-grid">
           {c.certifications.map((cert, index) => {
-            const hasPreview = Boolean(cert.image || cert.credential);
+            const hasCredential = Boolean(cert.image || cert.credential);
             return (
-              <article key={cert.name} className="credential-row">
-                <span className="credential-index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="t-title">{cert.name}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {cert.issuer}
+              <article key={cert.name} className="credential-card" data-reveal>
+                {cert.image ? (
+                  <button
+                    type="button"
+                    onClick={() => setActiveCredential(cert)}
+                    aria-label={`Show ${cert.name} credential`}
+                    className="credential-card-media"
+                  >
+                    <img
+                      src={cert.image}
+                      alt={`${cert.name} certificate preview`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                ) : (
+                  <div className="credential-card-media credential-card-media-empty">
+                    <span className="t-meta text-muted-foreground">
+                      {String(index + 1).padStart(2, "0")} / Credential
+                    </span>
+                  </div>
+                )}
+                <div className="credential-card-body">
+                  <p className="t-meta text-signal">
+                    {String(index + 1).padStart(2, "0")} / {cert.issuer}
                   </p>
-                </div>
-                <div className="credential-meta">
-                  {cert.issued && <span>{cert.issued}</span>}
-                  {cert.note && <span>{cert.note}</span>}
-                  {hasPreview ? (
-                    <div className="credential-actions">
-                      {cert.image ? (
-                        <button
-                          type="button"
-                          onClick={() => setActiveCredential(cert)}
-                          aria-label={`Preview ${cert.name} certificate`}
-                          className="credential-preview"
-                        >
-                          <img
-                            src={cert.image}
-                            alt={`${cert.name} preview`}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setActiveCredential(cert)}
-                          aria-label={`Preview ${cert.name} credential PDF`}
-                          className="credential-preview credential-preview-pdf"
-                        >
-                          <FileText size={14} aria-hidden="true" />
-                          <span>PDF</span>
-                        </button>
-                      )}
+                  <h3 className="t-title mt-2">{cert.name}</h3>
+                  {(cert.issued || cert.note) && (
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {[cert.issued, cert.note].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
+                  {hasCredential && (
+                    <div className="credential-card-actions">
                       <Button
                         type="button"
                         variant="outline"
@@ -565,7 +559,7 @@ export function Sections() {
                         Show credential
                       </Button>
                     </div>
-                  ) : null}
+                  )}
                 </div>
               </article>
             );

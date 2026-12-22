@@ -491,12 +491,14 @@ export const CONTENT: Record<Mode, ModeContent> = {
         issuer: "Goldman Sachs · Forage",
         issued: "Dec 2026",
         note: "Completed practical tasks in operations foundations and facilitating ultra-high net worth transactions.",
+        image: "/certificates/goldman-sachs-operations-job-simulation.png",
         credential: "/certificates/goldman-sachs-operations-job-simulation.pdf",
       },
       {
         name: "Claude Code in Action",
         issuer: "Claude Academy",
         issued: "Dec 2026",
+        image: "/certificates/claude-code-in-action.png",
         credential: "/certificates/claude-code-in-action.pdf",
       },
       {
