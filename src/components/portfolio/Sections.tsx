@@ -525,7 +525,7 @@ export function Sections() {
                       rel="noreferrer"
                       className="credential-link"
                     >
-                      View certificate
+                      Show credential
                     </a>
                   )}
                   {cert.image ? (
