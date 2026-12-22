@@ -1599,6 +1599,9 @@ main p:not(.t-meta) {
    portrait, and a compact information strip anchored to the bottom edge. */
 .portfolio-hero:not(.portfolio-cover) {
   isolation: isolate;
+  height: 100svh;
+  min-height: 640px;
+  max-height: none;
   background:
     radial-gradient(ellipse at 50% 36%, color-mix(in oklab, var(--surface) 76%, transparent), transparent 58%),
     var(--background);
