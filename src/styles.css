@@ -1740,7 +1740,7 @@ main p:not(.t-meta) {
   user-select: none;
   will-change: transform;
 }
-.hero-tagline {
+.portfolio-hero .hero-tagline {
   max-width: 60ch;
   margin-top: clamp(0.55rem, 1.2vh, 0.9rem);
   color: var(--muted-foreground);
