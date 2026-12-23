@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { FileDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONTENT, PERSON } from "@/lib/portfolio-data";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
@@ -7,7 +8,8 @@ import { scrollToSection, usePortfolio } from "./state";
 import portrait from "@/assets/harisanth-portrait-transparent.webp";
 
 export function Hero() {
-  const { mode, setMode, ready, loaderDone } = usePortfolio();
+  const { mode, setMode, setCompact, ready, loaderDone } = usePortfolio();
+  const [resumeNotice, setResumeNotice] = useState(false);
   const root = useRef<HTMLElement>(null);
   const first = useRef(true);
   const lastMode = useRef<typeof mode>("neutral");
@@ -412,6 +414,14 @@ export function Hero() {
               <span className="hero-cta-short">PGDM →</span>
             </HeroCta>
           </div>
+          <HeroRightActions
+            onCompact={() => setCompact(true)}
+            resumeNotice={resumeNotice}
+            onResume={() => {
+              setResumeNotice(true);
+              window.setTimeout(() => setResumeNotice(false), 3500);
+            }}
+          />
           <a href="#about" onClick={(event) => { event.preventDefault(); scrollToSection("about"); }} className="hero-scroll-cue" aria-label="Scroll to introduction">
             <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
           </a>
@@ -475,6 +485,14 @@ export function Hero() {
               <span className="hero-cta-short">← B.Tech</span>
             </HeroCta>
           </div>
+          <HeroRightActions
+            onCompact={() => setCompact(true)}
+            resumeNotice={resumeNotice}
+            onResume={() => {
+              setResumeNotice(true);
+              window.setTimeout(() => setResumeNotice(false), 3500);
+            }}
+          />
           <a href="#about" onClick={(event) => { event.preventDefault(); scrollToSection("about"); }} className="hero-scroll-cue" aria-label="Scroll to introduction">
             <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
           </a>
@@ -487,6 +505,36 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 z-30 origin-top pointer-events-none bg-foreground"
       />
     </section>
+  );
+}
+
+function HeroRightActions({
+  onCompact,
+  resumeNotice,
+  onResume,
+}: {
+  onCompact: () => void;
+  resumeNotice: boolean;
+  onResume: () => void;
+}) {
+  return (
+    <div data-stagger className="hero-hud-right">
+      <HeroCta onClick={onCompact}>Compact view →</HeroCta>
+      <Button
+        type="button"
+        variant="outline"
+        onClick={onResume}
+        className="relative inline-flex h-auto min-h-11 items-center gap-2 rounded-none border-border bg-background/70 px-5 text-sm font-medium text-foreground backdrop-blur-xs transition-[color,border-color,transform] duration-300 hover:border-foreground active:scale-[0.98]"
+      >
+        <FileDown size={14} aria-hidden="true" />
+        Download resume
+      </Button>
+      {resumeNotice && (
+        <span className="t-meta text-signal" role="status">
+          Resume PDF coming soon
+        </span>
+      )}
+    </div>
   );
 }
 

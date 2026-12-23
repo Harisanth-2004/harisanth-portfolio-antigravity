@@ -1800,7 +1800,7 @@ main p:not(.t-meta) {
   display: grid;
   width: 100%;
   height: auto;
-  grid-template-areas: "kicker scroll" "lead scroll" "actions scroll";
+  grid-template-areas: "kicker right" "lead right" "actions scroll";
   grid-template-columns: minmax(0, 1fr) auto;
   align-content: end;
   align-items: end;
@@ -1818,8 +1818,17 @@ main p:not(.t-meta) {
   line-height: 1.5;
 }
 .hero-hud-actions { grid-area: actions; margin-top: 0.45rem; }
+.hero-hud-right {
+  grid-area: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
 .hero-scroll-cue {
   grid-area: scroll;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -1838,8 +1847,8 @@ main p:not(.t-meta) {
   .hero-portrait-mgmt { transform: translateX(-50%); }
 }
 @media (max-width: 639px) {
-  .portfolio-hero:not(.portfolio-cover) { min-height: 38rem; padding-bottom: 0; }
-  .hero-name-layer { align-items: center; padding: 5.75rem 1.25rem 0; }
+  .portfolio-hero:not(.portfolio-cover) { min-height: 40rem; padding-bottom: 0; }
+  .hero-name-layer { align-items: center; padding: 5.5rem 1.25rem 0; }
   .hero-mega-word { font-size: clamp(2.85rem, 12.8vw, 4.1rem); letter-spacing: -0.065em; }
   .hero-tagline {
     max-width: 38ch;
@@ -1848,16 +1857,24 @@ main p:not(.t-meta) {
     line-height: 1.42;
   }
   .hero-portrait-eng,
-  .hero-portrait-mgmt { height: 66svh; bottom: 2rem; }
+  .hero-portrait-mgmt { height: 64svh; bottom: 3.5rem; }
   .portfolio-hero:not(.portfolio-cover) .hero-hud {
     position: absolute;
     inset: auto 0 0 0;
     width: 100%;
-    grid-template-areas: "kicker" "lead" "actions";
+    grid-template-areas: "kicker" "lead" "actions" "right";
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
     padding: 2.5rem 1.25rem 1.35rem;
-    background: linear-gradient(to top, var(--background) 68%, color-mix(in oklab, var(--background) 84%, transparent) 88%, transparent 100%);
+    background: linear-gradient(to top, var(--background) 70%, color-mix(in oklab, var(--background) 86%, transparent) 90%, transparent 100%);
+  }
+  .hero-hud-right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 0;
+    margin-top: 0.15rem;
   }
   .portfolio-hero .hero-hud-lead { font-size: 0.9rem; line-height: 1.45; }
   .hero-scroll-cue { display: none; }
