@@ -3,7 +3,7 @@ import { GraduationCap } from "lucide-react";
 import { Hero } from "@/components/portfolio/Hero";
 import { Navigator } from "@/components/portfolio/Navigator";
 import { Sections } from "@/components/portfolio/Sections";
-import { PortfolioProvider } from "@/components/portfolio/state";
+import { PortfolioProvider, usePortfolio } from "@/components/portfolio/state";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 
 function AmbientGlow() {
@@ -41,6 +41,7 @@ function AmbientGlow() {
 }
 
 function InitialLoader() {
+  const { setLoaderDone } = usePortfolio();
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(true);
   const [exiting, setExiting] = useState(false);
@@ -80,7 +81,10 @@ function InitialLoader() {
     ]).then(() => {
       if (cancelled) return;
       setReady(true);
-      closeTimer = window.setTimeout(() => setExiting(true), 280);
+      closeTimer = window.setTimeout(() => {
+        setExiting(true);
+        setLoaderDone(true);
+      }, 280);
       exitTimer = window.setTimeout(() => setVisible(false), 520);
     });
 
@@ -89,7 +93,7 @@ function InitialLoader() {
       window.clearTimeout(closeTimer);
       window.clearTimeout(exitTimer);
     };
-  }, []);
+  }, [setLoaderDone]);
 
   if (!visible) return null;
 

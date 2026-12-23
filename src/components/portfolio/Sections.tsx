@@ -138,6 +138,18 @@ const PHOTOGRAPHS = [
     width: 576,
     height: 1280,
   },
+  {
+    src: "orange-gtr-tail.jpeg",
+    alt: "Close rear-quarter view of an orange Nissan GT-R showing the taillight, wing and dual exhaust.",
+    width: 1160,
+    height: 2000,
+  },
+  {
+    src: "bmw-yellow-drl.jpeg",
+    alt: "Monochrome street shot of a black BMW with yellow daytime running lights.",
+    width: 720,
+    height: 1280,
+  },
 ];
 
 const CONTENT_ICONS: Record<SectionId, LucideIcon> = {
@@ -1110,9 +1122,7 @@ export function Sections() {
         </div>
       </Section>
       <Section id="hobbies" number="08" title="Hobbies & interests">
-        <div
-          className={`hobbies-grid grid gap-3 md:grid-cols-3 ${photographyOpen ? "photography-is-open" : ""}`}
-        >
+        <div className="hobbies-grid grid items-stretch gap-3 md:grid-cols-3">
           {[
             {
               title: "Photography",
@@ -1134,80 +1144,50 @@ export function Sections() {
             },
           ].map(({ title, detail, Icon }, index) =>
             title === "Photography" ? (
-              <div key={title} className="photography-card-wrap" data-reveal>
-                <button
-                  type="button"
-                  className="hobby-card hobby-card-trigger w-full cursor-pointer border border-border bg-surface/40 p-5 text-left sm:p-6"
-                  aria-expanded={photographyOpen}
-                  aria-controls="photography-gallery"
-                  onClick={() => setPhotographyOpen((open) => !open)}
-                >
-                  <span className="flex items-center justify-between border-b border-border pb-4">
-                    <span className="t-meta text-signal">
-                      0{index + 1} / PERSONAL
-                    </span>
-                    <span className="flex items-center gap-3 text-signal">
-                      <Icon size={19} strokeWidth={1.6} aria-hidden="true" />
-                      <ChevronDown
-                        size={16}
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                        className={`photography-chevron ${photographyOpen ? "is-open" : ""}`}
-                      />
-                    </span>
+              <article
+                key={title}
+                className="hobby-card flex h-full flex-col border border-border bg-surface/40 p-5 sm:p-6"
+                data-reveal
+              >
+                <div className="flex items-center justify-between border-b border-border pb-4">
+                  <span className="t-meta text-signal">
+                    0{index + 1} / PERSONAL
                   </span>
-                  <span className="t-title mt-5 block">{title}</span>
-                  <span className="t-body mt-3 block text-muted-foreground">
-                    {detail}
-                  </span>
-                  <span
-                    className="t-meta mt-5 block text-signal"
+                  <Icon
+                    size={19}
+                    strokeWidth={1.6}
                     aria-hidden="true"
-                  >
-                    {photographyOpen
-                      ? "Close photo series"
-                      : "View photo series"}
-                  </span>
-                </button>
-                <div
-                  id="photography-gallery"
-                  className="photography-edit mt-8 border-t border-border pt-6"
-                  role="region"
-                  aria-label="Selected photographs"
-                  hidden={!photographyOpen}
-                >
-                  {photographyOpen && (
-                    <>
-                      <div className="mb-5 flex items-end justify-between gap-4">
-                        <h3 className="t-title">Selected photographs</h3>
-                        <span className="t-meta text-muted-foreground">
-                          12 photographs
-                        </span>
-                      </div>
-                      <div className="photography-grid">
-                        {PHOTOGRAPHS.map((photo) => (
-                          <figure className="photography-frame" key={photo.src}>
-                            <div className="photography-image-frame">
-                              <img
-                                src={`/photography/${photo.src}`}
-                                width={photo.width}
-                                height={photo.height}
-                                alt={photo.alt}
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </div>
-                          </figure>
-                        ))}
-                      </div>
-                    </>
-                  )}
+                    className="text-signal"
+                  />
                 </div>
-              </div>
+                <h3 className="t-title mt-5">{title}</h3>
+                <p className="t-body mt-3 text-muted-foreground">{detail}</p>
+                <div className="mt-auto pt-5">
+                  <button
+                    type="button"
+                    aria-expanded={photographyOpen}
+                    aria-controls="photography-gallery"
+                    onClick={() => setPhotographyOpen((open) => !open)}
+                    className="flex min-h-11 w-full cursor-pointer items-center justify-between border-t border-border py-3 text-left text-sm font-medium transition-colors hover:text-signal"
+                  >
+                    <span>
+                      {photographyOpen
+                        ? "Close photo series"
+                        : "View photo series"}
+                    </span>
+                    <ChevronDown
+                      size={16}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className={`photography-chevron text-muted-foreground ${photographyOpen ? "is-open" : ""}`}
+                    />
+                  </button>
+                </div>
+              </article>
             ) : title === "Music" ? (
               <article
                 key={title}
-                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
+                className="hobby-card flex h-full flex-col border border-border bg-surface/40 p-5 sm:p-6"
                 data-reveal
               >
                 <div className="flex items-center justify-between border-b border-border pb-4">
@@ -1231,11 +1211,11 @@ export function Sections() {
                 <Accordion
                   type="single"
                   collapsible
-                  className="mt-5 border-t border-border"
+                  className="mt-auto pt-5"
                 >
                   <AccordionItem
                     value="trinity-music-certificate"
-                    className="border-0"
+                    className="border-0 border-t border-border"
                   >
                     <AccordionTrigger className="min-h-11 py-3 text-left text-sm hover:no-underline">
                       View Trinity certificate
@@ -1257,7 +1237,7 @@ export function Sections() {
             ) : (
               <article
                 key={title}
-                className="hobby-card border border-border bg-surface/40 p-5 sm:p-6"
+                className="hobby-card flex h-full flex-col border border-border bg-surface/40 p-5 sm:p-6"
                 data-reveal
               >
                 <div className="flex items-center justify-between border-b border-border pb-4">
@@ -1275,6 +1255,40 @@ export function Sections() {
                 <p className="t-body mt-3 text-muted-foreground">{detail}</p>
               </article>
             ),
+          )}
+        </div>
+        <div
+          id="photography-gallery"
+          className="photography-edit mt-8 border-t border-border pt-6"
+          role="region"
+          aria-label="Selected photographs"
+          hidden={!photographyOpen}
+        >
+          {photographyOpen && (
+            <>
+              <div className="mb-5 flex items-end justify-between gap-4">
+                <h3 className="t-title">Selected photographs</h3>
+                <span className="t-meta text-muted-foreground">
+                  {PHOTOGRAPHS.length} photographs
+                </span>
+              </div>
+              <div className="photography-grid">
+                {PHOTOGRAPHS.map((photo) => (
+                  <figure className="photography-frame" key={photo.src}>
+                    <div className="photography-image-frame">
+                      <img
+                        src={`/photography/${photo.src}`}
+                        width={photo.width}
+                        height={photo.height}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </figure>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </Section>

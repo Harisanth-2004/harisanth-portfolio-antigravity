@@ -21,6 +21,8 @@ type Ctx = {
   theme: Theme;
   toggleTheme: () => void;
   ready: boolean;
+  loaderDone: boolean;
+  setLoaderDone: (v: boolean) => void;
   active: ActiveId;
   setActive: (id: ActiveId) => void;
   navExpanded: boolean;
@@ -33,6 +35,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<ViewMode>("mgmt");
   const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
   const [active, setActive] = useState<ActiveId>("hero");
   const [navExpanded, setNavExpanded] = useState(false);
   const reading = useRef<{ element: HTMLElement; offset: number } | null>(null);
@@ -116,6 +119,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         theme,
         toggleTheme,
         ready,
+        loaderDone,
+        setLoaderDone,
         active,
         setActive,
         navExpanded,

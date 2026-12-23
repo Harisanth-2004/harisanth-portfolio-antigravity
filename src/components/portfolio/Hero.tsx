@@ -7,7 +7,7 @@ import { scrollToSection, usePortfolio } from "./state";
 import portrait from "@/assets/harisanth-portrait-transparent.webp";
 
 export function Hero() {
-  const { mode, setMode, ready } = usePortfolio();
+  const { mode, setMode, ready, loaderDone } = usePortfolio();
   const root = useRef<HTMLElement>(null);
   const first = useRef(true);
   const lastMode = useRef<typeof mode>("neutral");
@@ -92,38 +92,6 @@ export function Hero() {
             },
             first.current ? 0.08 : 0,
           );
-          const backChars = show.querySelectorAll(".hero-name-back .hero-char");
-          const frontChars = show.querySelectorAll(".hero-name-front .hero-char");
-          if (backChars.length) {
-            tl.fromTo(
-              backChars,
-              { autoAlpha: 0, y: 8 },
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.14,
-                stagger: 0.052,
-                ease: "power2.out",
-                clearProps: "transform",
-              },
-              first.current ? 0.12 : 0.04,
-            );
-          }
-          if (frontChars.length) {
-            tl.fromTo(
-              frontChars,
-              { autoAlpha: 0, y: 8 },
-              {
-                autoAlpha: 1,
-                y: 0,
-                duration: 0.14,
-                stagger: 0.052,
-                ease: "power2.out",
-                clearProps: "transform",
-              },
-              first.current ? 0.12 : 0.04,
-            );
-          }
           const staggerEls = show.querySelectorAll("[data-stagger]");
           if (staggerEls.length) {
             tl.fromTo(
@@ -217,6 +185,58 @@ export function Hero() {
     );
     return () => media.revert();
   }, [mode, ready]);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!ready || !el || mode === "neutral") return;
+    const show = el.querySelector(`[data-layer=${mode}]`) as HTMLElement | null;
+    if (!show) return;
+
+    const backChars = show.querySelectorAll(".hero-name-back .hero-char");
+    const frontChars = show.querySelectorAll(".hero-name-front .hero-char");
+    const allChars = [...backChars, ...frontChars];
+
+    if (prefersReducedMotion()) {
+      gsap.set(allChars, { autoAlpha: 1, y: 0 });
+      return;
+    }
+
+    if (!loaderDone) {
+      gsap.set(allChars, { autoAlpha: 0, y: 10 });
+      return;
+    }
+
+    const typeTl = gsap.timeline({ delay: 0.08 });
+    typeTl.fromTo(
+      backChars,
+      { autoAlpha: 0, y: 10 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.12,
+        stagger: 0.072,
+        ease: "power2.out",
+        clearProps: "transform",
+      },
+      0,
+    );
+    typeTl.fromTo(
+      frontChars,
+      { autoAlpha: 0, y: 10 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.12,
+        stagger: 0.072,
+        ease: "power2.out",
+        clearProps: "transform",
+      },
+      0,
+    );
+    return () => {
+      typeTl.kill();
+    };
+  }, [mode, ready, loaderDone]);
 
   useEffect(() => {
     const el = root.current;
