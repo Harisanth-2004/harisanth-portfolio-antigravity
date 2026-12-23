@@ -20,6 +20,8 @@ export function ConnectSection({ selected }: { selected: Mode }) {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [copiedMessage, setCopiedMessage] = useState(false);
+  const [mailAttempted, setMailAttempted] = useState(false);
   const [qrSvg, setQrSvg] = useState<string>("");
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -48,6 +50,27 @@ export function ConnectSection({ selected }: { selected: Mode }) {
     };
   }, []);
 
+  const buildMailPayload = () => {
+    const cleanSubject = subject.trim() || "Portfolio inquiry";
+    const bodyLines = [
+      senderName.trim() ? `From: ${senderName.trim()}` : "",
+      message.trim(),
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    return { cleanSubject, bodyLines };
+  };
+
+  const getMailtoUrl = () => {
+    const { cleanSubject, bodyLines } = buildMailPayload();
+    return `mailto:${PERSON.email}?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(bodyLines)}`;
+  };
+
+  const getGmailComposeUrl = () => {
+    const { cleanSubject, bodyLines } = buildMailPayload();
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PERSON.email)}&su=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(bodyLines)}`;
+  };
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PERSON.email);
@@ -58,20 +81,22 @@ export function ConnectSection({ selected }: { selected: Mode }) {
     }
   };
 
+  const handleCopyMessage = async () => {
+    const { cleanSubject, bodyLines } = buildMailPayload();
+    const fullText = `To: ${PERSON.email}\nSubject: ${cleanSubject}\n\n${bodyLines}`;
+    try {
+      await navigator.clipboard.writeText(fullText);
+      setCopiedMessage(true);
+      window.setTimeout(() => setCopiedMessage(false), 2000);
+    } catch {
+      window.location.href = getMailtoUrl();
+    }
+  };
+
   const handleSendMail = (e: FormEvent) => {
     e.preventDefault();
-    const cleanSubject = subject.trim() || "Portfolio inquiry";
-    const bodyLines = [
-      senderName.trim() ? `From: ${senderName.trim()}` : "",
-      message.trim(),
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-    const params = new URLSearchParams({
-      subject: cleanSubject,
-      body: bodyLines,
-    });
-    window.location.href = `mailto:${PERSON.email}?${params.toString()}`;
+    setMailAttempted(true);
+    window.location.href = getMailtoUrl();
   };
 
   const handleDownloadVCard = () => {
@@ -252,6 +277,21 @@ export function ConnectSection({ selected }: { selected: Mode }) {
                   Send email
                 </Button>
                 <Button
+                  asChild
+                  variant="outline"
+                  className="min-h-11 rounded-none"
+                >
+                  <a
+                    href={getGmailComposeUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Mail size={14} aria-hidden="true" />
+                    Open in Gmail
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button
                   type="button"
                   variant="outline"
                   onClick={handleCopyEmail}
@@ -265,6 +305,37 @@ export function ConnectSection({ selected }: { selected: Mode }) {
                   {copied ? "Copied email" : "Copy email"}
                 </Button>
               </div>
+              {mailAttempted && (
+                <div
+                  role="status"
+                  className="flex flex-wrap items-center justify-between gap-2 border border-border bg-background/80 px-3.5 py-2.5 text-xs text-muted-foreground"
+                >
+                  <span>
+                    Opening your mail app. No mail app on desktop? Use{" "}
+                    <a
+                      href={getGmailComposeUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-u text-foreground"
+                    >
+                      Gmail web
+                    </a>{" "}
+                    or copy the note.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyMessage}
+                    className="link-u inline-flex items-center gap-1.5 font-medium text-foreground"
+                  >
+                    {copiedMessage ? (
+                      <Check size={13} aria-hidden="true" />
+                    ) : (
+                      <Copy size={13} aria-hidden="true" />
+                    )}
+                    {copiedMessage ? "Copied note" : "Copy message"}
+                  </button>
+                </div>
+              )}
             </div>
           </form>
 
