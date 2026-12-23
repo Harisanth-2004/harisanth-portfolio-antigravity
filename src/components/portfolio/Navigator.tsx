@@ -74,7 +74,6 @@ export function Navigator() {
   const {
     mode,
     setMode,
-    setCompact,
     theme,
     toggleTheme,
     active,
@@ -206,14 +205,6 @@ export function Navigator() {
             ))}
           </div>
           <Button
-            variant="outline"
-            onClick={() => setCompact(true)}
-            aria-label="Open compact recruiter view"
-            className="hidden h-11 rounded-none px-2.5 font-mono text-[11px] text-muted-foreground hover:text-foreground sm:inline-flex"
-          >
-            Compact
-          </Button>
-          <Button
             variant="ghost"
             size="icon"
             className="size-11 rounded-none"
@@ -223,7 +214,7 @@ export function Navigator() {
                 : "Switch to dark theme"
             }
             title={theme === "dark" ? "Light theme" : "Dark theme"}
-            onClick={toggleTheme}
+            onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
           >
             {theme === "dark" ? <Sun /> : <Moon />}
           </Button>

@@ -250,12 +250,16 @@ export function Hero() {
 
     const backEls = show.querySelectorAll(".hero-mega-word, .hero-tagline");
     const portraitImgs = show.querySelectorAll(".hero-portrait img");
+    const contours = el.querySelectorAll(".hero-contours");
     const light = { x: 50, y: 42 };
 
     const backX = gsap.quickTo(backEls, "x", { duration: 0.7, ease: "power3.out" });
     const backY = gsap.quickTo(backEls, "y", { duration: 0.7, ease: "power3.out" });
     const imgX = gsap.quickTo(portraitImgs, "x", { duration: 0.6, ease: "power3.out" });
     const imgY = gsap.quickTo(portraitImgs, "y", { duration: 0.6, ease: "power3.out" });
+    const contourX = gsap.quickTo(contours, "x", { duration: 0.85, ease: "power3.out" });
+    const contourY = gsap.quickTo(contours, "y", { duration: 0.85, ease: "power3.out" });
+    const contourRot = gsap.quickTo(contours, "rotation", { duration: 0.9, ease: "power3.out" });
     const lightX = gsap.quickTo(light, "x", {
       duration: 0.75,
       ease: "power3.out",
@@ -278,6 +282,9 @@ export function Hero() {
       backY(ny * -8);
       imgX(nx * 18);
       imgY(ny * 10);
+      contourX(nx * 26);
+      contourY(ny * 16);
+      contourRot(nx * 1.8);
       lightX(px * 100);
       lightY(py * 100);
     };
@@ -287,6 +294,9 @@ export function Hero() {
       backY(0);
       imgX(0);
       imgY(0);
+      contourX(0);
+      contourY(0);
+      contourRot(0);
       lightX(50);
       lightY(42);
     };
@@ -296,7 +306,7 @@ export function Hero() {
     return () => {
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
-      gsap.set([...backEls, ...portraitImgs], { clearProps: "x,y" });
+      gsap.set([...backEls, ...portraitImgs, ...contours], { clearProps: "x,y,rotation" });
       el.style.removeProperty("--hero-mx");
       el.style.removeProperty("--hero-my");
     };
@@ -313,6 +323,40 @@ export function Hero() {
       className={`portfolio-hero relative overflow-hidden ${mode === "neutral" ? "portfolio-cover" : ""}`}
     >
       {/* B.Tech circuit traces add a quiet electrical reference without a wallpaper grid. */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="hero-contours pointer-events-none absolute inset-0 z-0 h-full w-full"
+      >
+        <ellipse
+          cx="720"
+          cy="520"
+          rx="520"
+          ry="340"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.8"
+          opacity="0.09"
+        />
+        <ellipse
+          cx="720"
+          cy="520"
+          rx="360"
+          ry="230"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.8"
+          opacity="0.07"
+        />
+        <path
+          d="M-60 660 C 260 540, 480 280, 720 300 C 980 320, 1180 560, 1500 420"
+          fill="none"
+          stroke="var(--signal)"
+          strokeWidth="1"
+          opacity="0.14"
+        />
+      </svg>
       <div
         aria-hidden
         className={`absolute right-0 top-0 h-full w-px bg-signal transition-opacity duration-300 ${mode === "mgmt" ? "opacity-100" : "opacity-0"}`}

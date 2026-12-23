@@ -19,7 +19,7 @@ type Ctx = {
   mode: ViewMode;
   setMode: (m: ViewMode) => void;
   theme: Theme;
-  toggleTheme: () => void;
+  toggleTheme: (origin?: { x: number; y: number }) => void;
   ready: boolean;
   loaderDone: boolean;
   setLoaderDone: (v: boolean) => void;
@@ -103,18 +103,42 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     });
   }, [mode, ready]);
 
-  const toggleTheme = useCallback(() => {
-    const next = theme === "dark" ? "light" : "dark";
-    transitionView(() => {
-      document.documentElement.classList.toggle("dark", next === "dark");
-      try {
-        localStorage.setItem("bhk-theme", next);
-      } catch {
-        /* Theme still works without storage. */
+  const toggleTheme = useCallback(
+    (origin?: { x: number; y: number }) => {
+      const next = theme === "dark" ? "light" : "dark";
+      const root = document.documentElement;
+      const x = origin?.x ?? window.innerWidth * 0.92;
+      const y = origin?.y ?? 28;
+      root.style.setProperty("--theme-x", `${Math.round(x)}px`);
+      root.style.setProperty("--theme-y", `${Math.round(y)}px`);
+      root.dataset["themeTransition"] = "true";
+
+      const run = () => {
+        root.classList.toggle("dark", next === "dark");
+        try {
+          localStorage.setItem("bhk-theme", next);
+        } catch {
+          /* Theme still works without storage. */
+        }
+        setTheme(next);
+      };
+
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const doc = document as Document & {
+        startViewTransition?: (cb: () => void) => { finished?: Promise<void> };
+      };
+      if (reduce || !doc.startViewTransition) {
+        flushSync(run);
+        delete root.dataset["themeTransition"];
+        return;
       }
-      setTheme(next);
-    });
-  }, [theme, transitionView]);
+      const vt = doc.startViewTransition(() => flushSync(run));
+      vt?.finished?.finally(() => {
+        delete root.dataset["themeTransition"];
+      });
+    },
+    [theme],
+  );
 
   useEffect(() => {
     const onPopState = () => {

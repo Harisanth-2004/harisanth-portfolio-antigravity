@@ -365,23 +365,23 @@ export const CONTENT: Record<Mode, ModeContent> = {
     experience: [
       {
         id: "muthoot-work-integrated",
-        title: "Work-Integrated Intern",
+        title: "Work-Integrated Intern (WIL)",
         org: "Muthoot Finance Ltd. — MarCom & Brand",
         location: "Palarivattom, Ernakulam, Kerala",
-        date: "Oct 2026 — Present",
+        date: "Oct — 12 Dec 2026",
         summary:
-          "Continuing with Muthoot Finance’s MarCom & Brand team through a work-integrated role after my marketing internship.",
+          "Completed Work-Integrated Learning (WIL) with Muthoot Finance’s MarCom & Brand team under Anand Pankajakshan, collaborating across Marketing, CSR, and Business Performance teams.",
         details: [
-          "First project — Gold loans vs. selling gold: I compared selling gold outright with taking a gold loan and asked how each option serves a different customer need.",
-          "I reviewed advertisements from gold jewellers and buyers, NBFCs and banks. Sale ads stressed quick cash, short-term benefit and claimed best rates even for old gold, without an interest or repayment burden; loan ads stressed low interest, access to money while keeping ownership, and the family legacy of gold.",
-          "I mapped the choice to the customer’s situation: selling can fit a permanent cash need or an uncertain repayment path; a loan can fit a temporary gap when repayment is reliable and retaining the gold matters.",
-          "For an illustrative comparison, my report used a loan amount of up to 75% of market value and an assumed sale offer of 92%. These are scenario inputs, not guaranteed market quotes; actual offers depend on lender terms, gold quality and buyer valuation.",
+          "Project 1 — Gold loans vs. selling gold: Compared selling gold outright with taking a gold loan, reviewing advertisements from gold jewellers, NBFCs and banks to map each option to distinct customer needs (permanent cash need vs. temporary gap while retaining gold ownership; illustrative scenario inputs: 75% loan-to-value vs. 92% assumed sale offer).",
+          "Project 2 — EMI-based gold loan repayment feasibility: Explored the feasibility of introducing EMI-based repayment structures for gold loans to address customer repayment challenges.",
+          "CSR & cross-functional exposure: Worked closely with the CSR department on two initiatives — Snehasancharini and Snehasraya — and coordinated with the Business Performance department on real business problems.",
         ],
         skills: [
           "Advertisement analysis",
-          "Competitor comparison",
           "Customer needs mapping",
-          "Value proposition analysis",
+          "Feasibility analysis",
+          "Cross-functional collaboration",
+          "CSR initiatives",
         ],
       },
       {
