@@ -7,7 +7,6 @@ import {
   Download,
   Mail,
   Phone,
-  Send,
   UserPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,12 +16,10 @@ const SITE_URL = "https://harisanth.vercel.app/";
 
 export function ConnectSection({ selected }: { selected: Mode }) {
   const [senderName, setSenderName] = useState("");
-  const [senderEmail, setSenderEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
-  const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [qrSvg, setQrSvg] = useState<string>("");
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -55,7 +52,6 @@ export function ConnectSection({ selected }: { selected: Mode }) {
     const cleanSubject = subject.trim() || "Portfolio inquiry";
     const bodyLines = [
       senderName.trim() ? `From: ${senderName.trim()}` : "",
-      senderEmail.trim() ? `Reply-To: ${senderEmail.trim()}` : "",
       message.trim(),
     ]
       .filter(Boolean)
@@ -92,44 +88,6 @@ export function ConnectSection({ selected }: { selected: Mode }) {
       window.setTimeout(() => setCopiedMessage(false), 2000);
     } catch {
       window.location.href = getMailtoUrl();
-    }
-  };
-
-  const handleSendMail = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!message.trim() || sendStatus === "sending") return;
-    setSendStatus("sending");
-
-    const cleanSubject = subject.trim() || "Portfolio inquiry";
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${PERSON.email}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: senderName.trim() || "Portfolio visitor",
-          ...(senderEmail.trim() ? { email: senderEmail.trim() } : {}),
-          _subject: cleanSubject,
-          message: message.trim(),
-          _template: "table",
-        }),
-      });
-
-      if (!response.ok) throw new Error("Form submit failed");
-      const data = await response.json();
-      if (data?.success === "false" || data?.success === false) {
-        throw new Error("Form submit rejected");
-      }
-
-      setSendStatus("sent");
-      setSenderName("");
-      setSenderEmail("");
-      setSubject("");
-      setMessage("");
-    } catch {
-      setSendStatus("error");
     }
   };
 
@@ -248,44 +206,29 @@ export function ConnectSection({ selected }: { selected: Mode }) {
         {/* Left: Send a mail + Direct contact details */}
         <div className="connect-mail-col">
           <form
-            onSubmit={handleSendMail}
+            onSubmit={(e) => {
+              e.preventDefault();
+              window.open(getGmailComposeUrl(), "_blank", "noopener,noreferrer");
+            }}
             className="border border-border bg-surface/40 p-5 sm:p-6"
           >
             <p className="t-meta text-signal">Send a mail</p>
             <div className="mt-4 grid gap-3.5">
-              <div className="grid gap-3.5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="connect-name"
-                    className="t-meta mb-1.5 block text-muted-foreground"
-                  >
-                    Your name
-                  </label>
-                  <input
-                    id="connect-name"
-                    type="text"
-                    value={senderName}
-                    onChange={(e) => setSenderName(e.target.value)}
-                    placeholder="Recruiter, founder, or teammate"
-                    className="connect-input"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="connect-email"
-                    className="t-meta mb-1.5 block text-muted-foreground"
-                  >
-                    Your email (for reply)
-                  </label>
-                  <input
-                    id="connect-email"
-                    type="email"
-                    value={senderEmail}
-                    onChange={(e) => setSenderEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="connect-input"
-                  />
-                </div>
+              <div>
+                <label
+                  htmlFor="connect-name"
+                  className="t-meta mb-1.5 block text-muted-foreground"
+                >
+                  Your name
+                </label>
+                <input
+                  id="connect-name"
+                  type="text"
+                  value={senderName}
+                  onChange={(e) => setSenderName(e.target.value)}
+                  placeholder="Recruiter, founder, or teammate"
+                  className="connect-input"
+                />
               </div>
               <div>
                 <label
@@ -315,37 +258,15 @@ export function ConnectSection({ selected }: { selected: Mode }) {
                   rows={4}
                   required
                   value={message}
-                  onChange={(e) => {
-                    setMessage(e.target.value);
-                    if (sendStatus === "sent" || sendStatus === "error") {
-                      setSendStatus("idle");
-                    }
-                  }}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write your note here..."
                   className="connect-input min-h-24 resize-y"
                 />
               </div>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button
-                  type="submit"
-                  disabled={sendStatus === "sending"}
-                  className="min-h-11 rounded-none bg-foreground px-5 text-background hover:bg-signal disabled:opacity-60"
-                >
-                  {sendStatus === "sent" ? (
-                    <Check size={14} aria-hidden="true" />
-                  ) : (
-                    <Send size={14} aria-hidden="true" />
-                  )}
-                  {sendStatus === "sending"
-                    ? "Sending..."
-                    : sendStatus === "sent"
-                      ? "Message sent"
-                      : "Send email"}
-                </Button>
-                <Button
                   asChild
-                  variant="outline"
-                  className="min-h-11 rounded-none"
+                  className="min-h-11 rounded-none bg-foreground px-5 text-background hover:bg-signal"
                 >
                   <a
                     href={getGmailComposeUrl()}
@@ -356,6 +277,19 @@ export function ConnectSection({ selected }: { selected: Mode }) {
                     Open in Gmail
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleCopyMessage}
+                  className="min-h-11 rounded-none"
+                >
+                  {copiedMessage ? (
+                    <Check size={14} aria-hidden="true" />
+                  ) : (
+                    <Copy size={14} aria-hidden="true" />
+                  )}
+                  {copiedMessage ? "Copied note" : "Copy message"}
                 </Button>
                 <Button
                   type="button"
@@ -371,55 +305,12 @@ export function ConnectSection({ selected }: { selected: Mode }) {
                   {copied ? "Copied email" : "Copy email"}
                 </Button>
               </div>
-              {sendStatus === "sent" && (
-                <div
-                  role="status"
-                  className="border border-border bg-background/80 px-3.5 py-2.5 text-xs text-foreground"
-                >
-                  Message sent directly to {PERSON.email}. Thank you for reaching out!
-                </div>
-              )}
-              {sendStatus === "error" && (
-                <div
-                  role="status"
-                  className="flex flex-wrap items-center justify-between gap-2 border border-border bg-background/80 px-3.5 py-2.5 text-xs text-muted-foreground"
-                >
-                  <span>
-                    Couldn&apos;t send directly — use{" "}
-                    <a
-                      href={getGmailComposeUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-u text-foreground"
-                    >
-                      Gmail web
-                    </a>
-                    ,{" "}
-                    <a href={getMailtoUrl()} className="link-u text-foreground">
-                      your mail app
-                    </a>
-                    , or copy the note.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleCopyMessage}
-                    className="link-u inline-flex items-center gap-1.5 font-medium text-foreground"
-                  >
-                    {copiedMessage ? (
-                      <Check size={13} aria-hidden="true" />
-                    ) : (
-                      <Copy size={13} aria-hidden="true" />
-                    )}
-                    {copiedMessage ? "Copied note" : "Copy message"}
-                  </button>
-                </div>
-              )}
             </div>
           </form>
 
           <div className="mt-8">
             <p className="t-meta mb-3 text-muted-foreground">Find me</p>
-            <div className="flex flex-col items-start gap-2">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <a
                 href={`https://${PERSON.linkedin}`}
                 target="_blank"

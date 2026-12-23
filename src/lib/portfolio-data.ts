@@ -407,7 +407,7 @@ export const CONTENT: Record<Mode, ModeContent> = {
         reflectionPhoto: "/images/muthoot-internship-presentation.jpeg",
         reflection: {
           reporting:
-            "At the end of my three-month placement, we were asked to present its work in only a few minutes.",
+            "At the end of my three-month pre-PGDM internship, we were asked to present its work in only a few minutes.",
           responding:
             "The time limit was demanding, and I had to decide what mattered most to an audience unfamiliar with the day-to-day work.",
           relating:

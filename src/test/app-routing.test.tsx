@@ -112,7 +112,7 @@ describe("Portfolio homepage", () => {
       screen.getByRole("heading", { level: 1, name: /PGDM at MBS/ }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/At the end of my three-month placement/),
+      screen.getByText(/At the end of my three-month pre-PGDM internship/),
     ).toBeInTheDocument();
     const reflectionImage = screen.getByAltText(/final pre-PGDM presentation/i);
     expect(reflectionImage).toBeInTheDocument();
