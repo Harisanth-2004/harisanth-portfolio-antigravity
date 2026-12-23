@@ -69,7 +69,7 @@ const EDUCATION: Education[] = [
     degree: "B.Tech in Electrical and Electronics Engineering",
     institution: "Muthoot Institute of Technology and Science (MITS), Varikoli",
     period: "2022 — 2026",
-    logo: "https://mgmits.ac.in/frontend/images/logo-4.png",
+    logo: "/institutions/mits.png",
     monogram: "MITS",
   },
   {

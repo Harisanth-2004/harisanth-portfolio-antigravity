@@ -246,39 +246,52 @@ export function Sections() {
   useEffect(() => {
     if (!ready || !root.current) return;
     const media = gsap.matchMedia();
+    let rafId = 0;
     media.add(
       {
         reduce: "(prefers-reduced-motion: reduce)",
         motion: "(prefers-reduced-motion: no-preference)",
       },
       () => {
+        const allReveal = gsap.utils.toArray<HTMLElement>("[data-reveal]", root.current);
+        gsap.set(allReveal, { clearProps: "transform,opacity" });
         if (prefersReducedMotion()) return;
-        const context = gsap.context(() => {
-          const targets = gsap.utils
-            .toArray<HTMLElement>("[data-reveal]")
-            .filter((el) => el.getBoundingClientRect().top >= window.innerHeight * 0.96);
 
-          gsap.set(targets, { y: 18, opacity: 0, scale: 0.988 });
+        let context: gsap.Context | undefined;
+        rafId = window.requestAnimationFrame(() => {
+          if (!root.current) return;
+          context = gsap.context(() => {
+            const targets = gsap.utils
+              .toArray<HTMLElement>("[data-reveal]")
+              .filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.96);
 
-          ScrollTrigger.batch(targets, {
-            start: "top 89%",
-            once: true,
-            interval: 0.08,
-            batchMax: 4,
-            onEnter: (batch) => {
-              gsap.to(batch, {
-                y: 0,
-                opacity: 1,
-                scale: 1,
-                duration: 0.62,
-                ease: "expo.out",
-                stagger: 0.055,
-                clearProps: "transform,opacity",
-              });
-            },
-          });
-        }, root);
-        return () => context.revert();
+            if (!targets.length) return;
+            gsap.set(targets, { y: 18, opacity: 0, scale: 0.988 });
+
+            ScrollTrigger.batch(targets, {
+              start: "top 92%",
+              once: true,
+              interval: 0.08,
+              batchMax: 4,
+              onEnter: (batch) => {
+                gsap.to(batch, {
+                  y: 0,
+                  opacity: 1,
+                  scale: 1,
+                  duration: 0.62,
+                  ease: "expo.out",
+                  stagger: 0.055,
+                  clearProps: "transform,opacity",
+                });
+              },
+            });
+            ScrollTrigger.refresh();
+          }, root);
+        });
+        return () => {
+          window.cancelAnimationFrame(rafId);
+          context?.revert();
+        };
       },
     );
     return () => media.revert();
@@ -1479,17 +1492,26 @@ export function Sections() {
                     </AccordionTrigger>
                     <AccordionContent className="border-t border-border px-4 pb-4 pt-4 sm:px-5 sm:pb-5">
                       <figure>
-                        <img
-                          src="/images/personal-leadership-map.png"
-                          alt="Personal leadership map reflecting on beliefs, executive presence, saboteurs, growth mindset, support, strengths, values, dreams, and aspirations."
-                          width={2000}
-                          height={1294}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-auto w-full border border-border"
-                        />
-                        <figcaption className="t-caption mt-3">
-                          Personal Leadership Map · B Harisanth Krishna
+                        <div className="overflow-hidden border border-border bg-white">
+                          <iframe
+                            src="/leadership-map/index.html"
+                            title="Personal Leadership Map — B Harisanth Krishna"
+                            loading="lazy"
+                            className="h-[640px] w-full border-0 bg-white"
+                          />
+                        </div>
+                        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                          <span className="t-caption">
+                            Personal Leadership Map · B Harisanth Krishna
+                          </span>
+                          <a
+                            href="/leadership-map/index.html"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="link-u inline-flex items-center gap-1 text-xs"
+                          >
+                            Open interactive map <ArrowUpRight size={13} aria-hidden="true" />
+                          </a>
                         </figcaption>
                       </figure>
                     </AccordionContent>
