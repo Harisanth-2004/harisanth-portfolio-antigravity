@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://harisanth-portfolio.vercel.app/sitemap.xml
+Sitemap: https://harisanth.vercel.app/sitemap.xml

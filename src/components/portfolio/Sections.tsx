@@ -48,6 +48,7 @@ import {
 import { gsap, prefersReducedMotion, ScrollTrigger } from "@/lib/motion";
 import { ProjectPreview } from "./ProjectPreview";
 import { ExperienceDetails } from "./ExperienceDetails";
+import { ConnectSection } from "./ConnectSection";
 import { scrollToSection, usePortfolio } from "./state";
 import tarangPhoto from "@/assets/tarang-team.jpeg";
 import siepEbikePhoto from "@/assets/siep-ebike-team.jpeg";
@@ -1637,48 +1638,7 @@ export function Sections() {
         number={selected === "mgmt" ? "14" : "11"}
         title="Let’s connect"
       >
-        <div data-reveal>
-          <p className="t-lede max-w-[34ch]">
-            Engineering, management, and the interesting space in between.
-          </p>
-          <div className="mt-10">
-            <p className="t-meta mb-3 text-muted-foreground">Find me</p>
-            <div className="flex flex-col items-start gap-2">
-              <a
-                href={`https://${PERSON.linkedin}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-u inline-flex min-h-11 items-center gap-2 text-sm"
-              >
-                LinkedIn <ArrowUpRight className="size-4" />
-              </a>
-              <a
-                href={`mailto:${PERSON.email}`}
-                className="link-u inline-flex min-h-11 items-center gap-2 text-sm"
-              >
-                <Mail className="size-4" aria-hidden="true" /> {PERSON.email}
-              </a>
-              <a
-                href={`tel:${PERSON.phone.replaceAll(" ", "")}`}
-                className="link-u inline-flex min-h-11 items-center gap-2 text-sm"
-              >
-                <Phone className="size-4" aria-hidden="true" /> {PERSON.phone}
-              </a>
-              <a
-                href={`tel:+91${PERSON.otherPhone}`}
-                className="link-u inline-flex min-h-11 items-center gap-2 text-sm"
-              >
-                <Phone className="size-4" aria-hidden="true" /> +91{" "}
-                {PERSON.otherPhone}
-                <span className="text-muted-foreground">(other)</span>
-              </a>
-            </div>
-            <p className="t-caption mt-3">{PERSON.location}</p>
-            <p className="t-caption mt-2">
-              Languages: {PERSON.languages.join(" · ")}
-            </p>
-          </div>
-        </div>
+        <ConnectSection selected={selected} />
       </Section>
 
       <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-border pb-24 pt-8 lg:pb-8">

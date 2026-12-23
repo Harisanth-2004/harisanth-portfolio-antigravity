@@ -1795,7 +1795,8 @@ main p:not(.t-meta) {
   pointer-events: none;
   transform: translate3d(-14px, 0, 0);
 }
-.portfolio-hero .hero-hud {
+.portfolio-hero:not(.portfolio-cover) .hero-hud {
+  position: absolute;
   z-index: 4;
   inset: auto 0 0 0;
   display: grid;
@@ -1839,26 +1840,106 @@ main p:not(.t-meta) {
   .hero-portrait-mgmt { transform: translateX(-50%); }
 }
 @media (max-width: 639px) {
-  .portfolio-hero:not(.portfolio-cover) { min-height: 36rem; }
-  .portfolio-hero:not(.portfolio-cover)::before { opacity: 0.25; }
-  .hero-name-layer { align-items: center; padding: 4.75rem 1rem 0; }
-  .hero-mega-word { font-size: clamp(2.65rem, 11.5vw, 4.1rem); letter-spacing: -0.065em; }
+  .portfolio-hero:not(.portfolio-cover) { min-height: 38rem; padding-bottom: 0; }
+  .hero-name-layer { align-items: center; padding: 4.5rem 1.25rem 0; }
+  .hero-mega-word { font-size: clamp(2.5rem, 11.2vw, 3.8rem); letter-spacing: -0.065em; }
+  .hero-tagline {
+    max-width: 38ch;
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
   .hero-portrait-eng,
-  .hero-portrait-mgmt { height: 64svh; }
-  .portfolio-hero .hero-hud {
-    left: 0;
+  .hero-portrait-mgmt { height: 54svh; }
+  .portfolio-hero:not(.portfolio-cover) .hero-hud {
+    position: absolute;
+    inset: auto 0 0 0;
     width: 100%;
     grid-template-areas: "kicker" "lead" "actions";
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.55rem;
-    padding: 1.25rem 1.25rem 1.5rem;
-    background: linear-gradient(to top, var(--background) 62%, color-mix(in oklab, var(--background) 72%, transparent), transparent);
+    gap: 0.5rem;
+    padding: 2.25rem 1.25rem 1.35rem;
+    background: linear-gradient(to top, var(--background) 68%, color-mix(in oklab, var(--background) 82%, transparent) 88%, transparent 100%);
   }
-  .portfolio-hero .hero-hud-lead { font-size: 0.95rem; }
+  .portfolio-hero .hero-hud-lead { font-size: 0.9rem; line-height: 1.45; }
   .hero-scroll-cue { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-mega-word { animation: none; }
+}
+
+.connect-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .connect-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem;
+  }
+}
+.connect-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.7rem 0.85rem;
+  color: var(--foreground);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.2s var(--ease-expo);
+}
+.connect-input:focus {
+  border-color: var(--signal);
+}
+.business-card {
+  --card-mx: 75%;
+  --card-my: 25%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 19rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(360px circle at var(--card-mx) var(--card-my), color-mix(in oklab, var(--signal) 9%, transparent) 0%, transparent 70%),
+    color-mix(in oklab, var(--surface) 78%, var(--background));
+  transition: border-color 0.25s var(--ease-expo);
+}
+.business-card:hover {
+  border-color: color-mix(in oklab, var(--signal) 45%, var(--border));
+}
+.business-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.business-card-bar {
+  display: inline-block;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--signal);
+}
+.business-card-identity {
+  margin-block: 1.5rem 2rem;
+}
+.business-card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.business-card-qr {
+  flex: 0 0 auto;
+  padding: 0.45rem;
+  border: 1px solid var(--border);
+  background: #ffffff;
 }
 @keyframes heroWordIn {
   from { opacity: 0; transform: translate3d(0, 18px, 0); }
