@@ -1722,7 +1722,7 @@ main p:not(.t-meta) {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: clamp(5rem, 10vh, 6.75rem) 1.5rem 0;
+  padding: clamp(4.5rem, 8.5vh, 5.75rem) 1.5rem 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -1731,7 +1731,7 @@ main p:not(.t-meta) {
 .portfolio-hero .hero-tagline {
   max-width: 58ch;
   margin-top: 0;
-  margin-bottom: clamp(1.75rem, 4.5vh, 3.25rem);
+  margin-bottom: clamp(0.75rem, 1.8vh, 1.25rem);
   color: var(--muted-foreground);
   font-family: var(--font-sans);
   font-size: clamp(0.82rem, 1vw, 0.95rem);
@@ -1749,7 +1749,7 @@ main p:not(.t-meta) {
   display: block;
   color: var(--foreground);
   font-family: var(--font-grotesk);
-  font-size: clamp(2.85rem, 7.6vw, 7.25rem);
+  font-size: clamp(2.85rem, 7.2vw, 6.75rem);
   font-weight: 650;
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -1773,7 +1773,7 @@ main p:not(.t-meta) {
   left: 50%;
   right: auto;
   width: auto;
-  height: min(76svh, 680px);
+  height: min(74svh, 660px);
   aspect-ratio: 1156 / 1360;
   transform: translateX(-50%);
   will-change: transform;
@@ -1793,7 +1793,7 @@ main p:not(.t-meta) {
 .portfolio-hero:not(.portfolio-cover) .hero-hud {
   position: absolute;
   z-index: 4;
-  inset: auto 0 clamp(5.5rem, 14vh, 9.5rem) 0;
+  inset: auto 0 clamp(8.5rem, 22vh, 13rem) 0;
   display: grid;
   width: 100%;
   height: auto;
