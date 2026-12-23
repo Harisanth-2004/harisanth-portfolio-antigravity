@@ -1485,7 +1485,7 @@ main p:not(.t-meta) {
 }
 @media (min-width: 640px) {
   .portfolio-hero {
-    height: clamp(620px, calc(100svh - 120px), 680px);
+    height: 100svh;
     min-height: 620px;
   }
   .portfolio-cover .cover-meta {

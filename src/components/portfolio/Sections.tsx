@@ -1137,9 +1137,9 @@ export function Sections() {
               Icon: Music2,
             },
             {
-              title: "Cars",
+              title: "Automotive enthusiast",
               detail:
-                "I have a lasting interest in cars, from their design to the engineering behind them.",
+                "Following automotive design, engineering, and the stories behind iconic machines.",
               Icon: CarFront,
             },
           ].map(({ title, detail, Icon }, index) =>

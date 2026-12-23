@@ -3,6 +3,7 @@ import { GraduationCap } from "lucide-react";
 import { Hero } from "@/components/portfolio/Hero";
 import { Navigator } from "@/components/portfolio/Navigator";
 import { Sections } from "@/components/portfolio/Sections";
+import { CompactView } from "@/components/portfolio/CompactView";
 import { PortfolioProvider, usePortfolio } from "@/components/portfolio/state";
 import { gsap, prefersReducedMotion } from "@/lib/motion";
 
@@ -131,9 +132,20 @@ function InitialLoader() {
   );
 }
 
-export default function App() {
+function AppShell() {
+  const { compact } = usePortfolio();
+  if (compact) {
+    return (
+      <>
+        <AmbientGlow />
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          <CompactView />
+        </main>
+      </>
+    );
+  }
   return (
-    <PortfolioProvider>
+    <>
       <AmbientGlow />
       <InitialLoader />
       <a href="#main-content" className="skip-link">
@@ -148,6 +160,14 @@ export default function App() {
         <Hero />
         <Sections />
       </main>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <PortfolioProvider>
+      <AppShell />
     </PortfolioProvider>
   );
 }

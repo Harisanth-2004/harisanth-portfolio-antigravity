@@ -74,6 +74,7 @@ export function Navigator() {
   const {
     mode,
     setMode,
+    setCompact,
     theme,
     toggleTheme,
     active,
@@ -204,6 +205,14 @@ export function Navigator() {
               </Button>
             ))}
           </div>
+          <Button
+            variant="outline"
+            onClick={() => setCompact(true)}
+            aria-label="Open compact recruiter view"
+            className="h-11 rounded-none px-2.5 font-mono text-[11px] text-muted-foreground hover:text-foreground"
+          >
+            Compact
+          </Button>
           <Button
             variant="ghost"
             size="icon"

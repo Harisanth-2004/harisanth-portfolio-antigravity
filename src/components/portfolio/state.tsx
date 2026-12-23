@@ -23,6 +23,8 @@ type Ctx = {
   ready: boolean;
   loaderDone: boolean;
   setLoaderDone: (v: boolean) => void;
+  compact: boolean;
+  setCompact: (v: boolean) => void;
   active: ActiveId;
   setActive: (id: ActiveId) => void;
   navExpanded: boolean;
@@ -36,6 +38,9 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
+  const [compact, setCompactState] = useState(
+    () => typeof window !== "undefined" && window.location.pathname === "/compact",
+  );
   const [active, setActive] = useState<ActiveId>("hero");
   const [navExpanded, setNavExpanded] = useState(false);
   const reading = useRef<{ element: HTMLElement; offset: number } | null>(null);
@@ -111,6 +116,23 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     });
   }, [theme, transitionView]);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setCompactState(window.location.pathname === "/compact");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const setCompact = useCallback((next: boolean) => {
+    setCompactState(next);
+    const targetPath = next ? "/compact" : "/";
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
   return (
     <PortfolioContext.Provider
       value={{
@@ -121,6 +143,8 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
         ready,
         loaderDone,
         setLoaderDone,
+        compact,
+        setCompact,
         active,
         setActive,
         navExpanded,
