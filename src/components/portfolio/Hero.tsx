@@ -387,24 +387,11 @@ export function Hero() {
         <div className="hero-name-layer hero-name-front" aria-hidden="true">
           <TypedWord outline />
         </div>
-        <div className="hero-scrim hero-hud absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-auto lg:right-[5vw] lg:flex lg:w-[min(40vw,560px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
-          <p
-            data-stagger
-            className="hero-hud-kicker t-meta flex items-center gap-3 text-signal"
-          >
-            <span className="inline-block h-px w-8 bg-signal" />
-            {eng.hero.meta}
-          </p>
+        <div className="hero-scrim hero-hud">
           <h1 className="sr-only">{PERSON.name} · Engineering</h1>
-          <p
-            data-stagger
-            className="hero-hud-lead t-body mt-6 max-w-[42ch] text-muted-foreground"
-          >
-            {eng.hero.summary}
-          </p>
           <div
             data-stagger
-            className="hero-cta-group hero-hud-actions mt-8 flex flex-wrap gap-3"
+            className="hero-cta-group hero-hud-actions"
           >
             <HeroCta onClick={() => scrollToSection("about")} primary>
               Explore academics
@@ -422,9 +409,6 @@ export function Hero() {
               window.setTimeout(() => setResumeNotice(false), 3500);
             }}
           />
-          <a href="#about" onClick={(event) => { event.preventDefault(); scrollToSection("about"); }} className="hero-scroll-cue" aria-label="Scroll to introduction">
-            <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
-          </a>
         </div>
       </div>
 
@@ -436,11 +420,11 @@ export function Hero() {
         className="invisible absolute inset-0 z-10"
       >
         <div className="hero-name-layer hero-name-back" aria-hidden="true">
-          <TypedWord />
           <p className="hero-tagline">
             Manager shaped by engineering background: I began noticing the people,
             projects and resources behind every technical outcome.
           </p>
+          <TypedWord />
         </div>
         <Schematic variant="graph" className="management-graph" />
         <figure aria-hidden="true" className="hero-portrait hero-portrait-mgmt">
@@ -454,22 +438,17 @@ export function Hero() {
           />
         </figure>
         <div className="hero-name-layer hero-name-front" aria-hidden="true">
+          <p className="hero-tagline invisible" aria-hidden="true">
+            Manager shaped by engineering background: I began noticing the people,
+            projects and resources behind every technical outcome.
+          </p>
           <TypedWord outline />
         </div>
-        <div className="hero-scrim hero-scrim-management hero-hud absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-[20vw] lg:right-auto lg:flex lg:w-[min(42vw,520px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
-          <p data-stagger className="hero-hud-kicker font-sans text-sm text-signal">
-            {mgmt.hero.meta}
-          </p>
+        <div className="hero-scrim hero-scrim-management hero-hud">
           <h1 className="sr-only">{PERSON.name} · PGDM at Muthoot Business School</h1>
-          <p
-            data-stagger
-            className="hero-hud-lead t-body mt-4 max-w-[40ch] text-muted-foreground"
-          >
-            {mgmt.hero.summary}
-          </p>
           <div
             data-stagger
-            className="hero-cta-group hero-hud-actions mt-5 flex flex-wrap gap-3"
+            className="hero-cta-group hero-hud-actions"
           >
             <a
               href={`https://${PERSON.linkedin}`}
@@ -493,9 +472,6 @@ export function Hero() {
               window.setTimeout(() => setResumeNotice(false), 3500);
             }}
           />
-          <a href="#about" onClick={(event) => { event.preventDefault(); scrollToSection("about"); }} className="hero-scroll-cue" aria-label="Scroll to introduction">
-            <span>Scroll to explore</span><span className="hero-scroll-arrow" aria-hidden="true">↓</span>
-          </a>
         </div>
       </div>
 
@@ -565,9 +541,9 @@ function HeroCta({
 function TypedWord({ outline = false }: { outline?: boolean }) {
   return (
     <span className={`hero-mega-word ${outline ? "hero-mega-word-outline" : ""}`}>
-      {"HARISANTH".split("").map((ch, i) => (
+      {"B HARISANTH KRISHNA".split("").map((ch, i) => (
         <span key={i} className="hero-char">
-          {ch}
+          {ch === " " ? "\u00A0" : ch}
         </span>
       ))}
       <span className="hero-char text-signal">.</span>
