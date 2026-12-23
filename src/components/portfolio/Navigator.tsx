@@ -209,7 +209,7 @@ export function Navigator() {
             variant="outline"
             onClick={() => setCompact(true)}
             aria-label="Open compact recruiter view"
-            className="h-11 rounded-none px-2.5 font-mono text-[11px] text-muted-foreground hover:text-foreground"
+            className="hidden h-11 rounded-none px-2.5 font-mono text-[11px] text-muted-foreground hover:text-foreground sm:inline-flex"
           >
             Compact
           </Button>

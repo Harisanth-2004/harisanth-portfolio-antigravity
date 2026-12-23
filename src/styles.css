@@ -1739,7 +1739,7 @@ main p:not(.t-meta) {
 .portfolio-hero .hero-tagline {
   max-width: 58ch;
   margin-top: 0;
-  margin-bottom: clamp(0.9rem, 2.4vh, 1.85rem);
+  margin-bottom: clamp(4rem, 10.5vh, 6.5rem);
   color: var(--muted-foreground);
   font-family: var(--font-sans);
   font-size: clamp(0.82rem, 1vw, 0.95rem);
@@ -1833,9 +1833,9 @@ main p:not(.t-meta) {
 }
 @media (max-width: 639px) {
   .portfolio-hero:not(.portfolio-cover) { min-height: 40rem; padding-bottom: 0; }
-  .hero-name-layer { align-items: center; padding: 5.25rem 1.25rem 0; }
+  .hero-name-layer { align-items: center; padding: 5.25rem 1rem 0; }
   .hero-mega-word {
-    font-size: clamp(1.8rem, 8.2vw, 2.65rem);
+    font-size: clamp(1.85rem, 8.5vw, 2.65rem);
     letter-spacing: -0.05em;
     line-height: 0.96;
     text-align: center;
@@ -1854,17 +1854,24 @@ main p:not(.t-meta) {
     inset: auto 0 0 0;
     width: 100%;
     grid-template-areas: "actions right";
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: end;
-    gap: 0.75rem;
-    padding: 2rem 1.25rem 1.35rem;
+    gap: 0.55rem;
+    padding: 2rem 1rem 1.25rem;
     background: linear-gradient(to top, var(--background) 70%, color-mix(in oklab, var(--background) 86%, transparent) 90%, transparent 100%);
   }
-  .hero-hud-actions {
+  .hero-hud-actions,
+  .hero-hud-right {
+    min-width: 0;
     align-items: stretch;
   }
-  .hero-hud-right {
-    align-items: stretch;
+  .portfolio-hero:not(.portfolio-cover) .hero-hud a,
+  .portfolio-hero:not(.portfolio-cover) .hero-hud button {
+    width: 100%;
+    justify-content: center;
+    padding-inline: 0.65rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {
