@@ -539,22 +539,19 @@ function HeroCta({
 }
 
 function TypedWord({ outline = false }: { outline?: boolean }) {
-  const words = ["B", "HARISANTH", "KRISHNA"];
+  const lines = ["B Harisanth", "Krishna"];
   return (
     <span className={`hero-mega-word ${outline ? "hero-mega-word-outline" : ""}`}>
-      {words.map((word, wi) => (
-        <span key={word}>
-          <span className="inline-block whitespace-nowrap">
-            {word.split("").map((ch, ci) => (
-              <span key={ci} className="hero-char">
-                {ch}
-              </span>
-            ))}
-            {wi === words.length - 1 && (
-              <span className="hero-char text-signal">.</span>
-            )}
-          </span>
-          {wi < words.length - 1 ? " " : null}
+      {lines.map((line, li) => (
+        <span key={line} className="hero-word-line">
+          {line.split("").map((ch, ci) => (
+            <span key={ci} className="hero-char">
+              {ch === " " ? "\u00A0" : ch}
+            </span>
+          ))}
+          {li === lines.length - 1 && (
+            <span className="hero-char text-signal">.</span>
+          )}
         </span>
       ))}
     </span>
