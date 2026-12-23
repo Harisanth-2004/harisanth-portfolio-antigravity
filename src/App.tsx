@@ -1,9 +1,44 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GraduationCap } from "lucide-react";
 import { Hero } from "@/components/portfolio/Hero";
 import { Navigator } from "@/components/portfolio/Navigator";
 import { Sections } from "@/components/portfolio/Sections";
 import { PortfolioProvider } from "@/components/portfolio/state";
+import { gsap, prefersReducedMotion } from "@/lib/motion";
+
+function AmbientGlow() {
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = glowRef.current;
+    if (!el || prefersReducedMotion()) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    const pos = { x: 50, y: 38 };
+    const setX = gsap.quickTo(pos, "x", {
+      duration: 0.75,
+      ease: "power3.out",
+      onUpdate: () => el.style.setProperty("--glow-mx", `${pos.x.toFixed(2)}%`),
+    });
+    const setY = gsap.quickTo(pos, "y", {
+      duration: 0.75,
+      ease: "power3.out",
+      onUpdate: () => el.style.setProperty("--glow-my", `${pos.y.toFixed(2)}%`),
+    });
+
+    const onMove = (e: PointerEvent) => {
+      setX((e.clientX / window.innerWidth) * 100);
+      setY((e.clientY / window.innerHeight) * 100);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+
+  return <div ref={glowRef} className="ambient-pointer-glow" aria-hidden="true" />;
+}
 
 function InitialLoader() {
   const [ready, setReady] = useState(false);
@@ -95,6 +130,7 @@ function InitialLoader() {
 export default function App() {
   return (
     <PortfolioProvider>
+      <AmbientGlow />
       <InitialLoader />
       <a href="#main-content" className="skip-link">
         Skip to main content
@@ -103,7 +139,7 @@ export default function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="pb-24 outline-none lg:pb-0"
+        className="relative z-10 pb-24 outline-none lg:pb-0"
       >
         <Hero />
         <Sections />

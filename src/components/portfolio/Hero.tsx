@@ -92,6 +92,38 @@ export function Hero() {
             },
             first.current ? 0.08 : 0,
           );
+          const backChars = show.querySelectorAll(".hero-name-back .hero-char");
+          const frontChars = show.querySelectorAll(".hero-name-front .hero-char");
+          if (backChars.length) {
+            tl.fromTo(
+              backChars,
+              { autoAlpha: 0, y: 8 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.14,
+                stagger: 0.052,
+                ease: "power2.out",
+                clearProps: "transform",
+              },
+              first.current ? 0.12 : 0.04,
+            );
+          }
+          if (frontChars.length) {
+            tl.fromTo(
+              frontChars,
+              { autoAlpha: 0, y: 8 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.14,
+                stagger: 0.052,
+                ease: "power2.out",
+                clearProps: "transform",
+              },
+              first.current ? 0.12 : 0.04,
+            );
+          }
           const staggerEls = show.querySelectorAll("[data-stagger]");
           if (staggerEls.length) {
             tl.fromTo(
@@ -318,7 +350,7 @@ export function Hero() {
         className="invisible absolute inset-0 z-10"
       >
         <div className="hero-name-layer hero-name-back" aria-hidden="true">
-          <span className="hero-mega-word">HARISANTH<span className="text-signal">.</span></span>
+          <TypedWord />
         </div>
         <figure aria-hidden="true" className="hero-portrait hero-portrait-eng">
           <img
@@ -331,7 +363,7 @@ export function Hero() {
           />
         </figure>
         <div className="hero-name-layer hero-name-front" aria-hidden="true">
-          <span className="hero-mega-word hero-mega-word-outline">HARISANTH<span className="text-signal">.</span></span>
+          <TypedWord outline />
         </div>
         <div className="hero-scrim hero-hud absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-auto lg:right-[5vw] lg:flex lg:w-[min(40vw,560px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
           <p
@@ -374,7 +406,7 @@ export function Hero() {
         className="invisible absolute inset-0 z-10"
       >
         <div className="hero-name-layer hero-name-back" aria-hidden="true">
-          <span className="hero-mega-word">HARISANTH<span className="text-signal">.</span></span>
+          <TypedWord />
           <p className="hero-tagline">
             Manager shaped by engineering background: I began noticing the people,
             projects and resources behind every technical outcome.
@@ -392,7 +424,7 @@ export function Hero() {
           />
         </figure>
         <div className="hero-name-layer hero-name-front" aria-hidden="true">
-          <span className="hero-mega-word hero-mega-word-outline">HARISANTH<span className="text-signal">.</span></span>
+          <TypedWord outline />
         </div>
         <div className="hero-scrim hero-scrim-management hero-hud absolute inset-x-0 bottom-0 px-5 pb-6 pt-24 sm:px-8 lg:inset-y-0 lg:left-[20vw] lg:right-auto lg:flex lg:w-[min(42vw,520px)] lg:flex-col lg:justify-center lg:bg-none lg:px-0 lg:pb-0">
           <p data-stagger className="hero-hud-kicker font-sans text-sm text-signal">
@@ -459,6 +491,19 @@ function HeroCta({
     >
       {children}
     </Button>
+  );
+}
+
+function TypedWord({ outline = false }: { outline?: boolean }) {
+  return (
+    <span className={`hero-mega-word ${outline ? "hero-mega-word-outline" : ""}`}>
+      {"HARISANTH".split("").map((ch, i) => (
+        <span key={i} className="hero-char">
+          {ch}
+        </span>
+      ))}
+      <span className="hero-char text-signal">.</span>
+    </span>
   );
 }
 
