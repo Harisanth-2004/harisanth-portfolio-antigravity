@@ -358,13 +358,13 @@ html.dark[data-mode="mgmt"] {
   overflow-anchor: none;
 }
 .portfolio-section {
-  padding-block: 64px;
+  padding-block: 44px;
 }
 .section-top {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 12px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 .about-grid {
   display: grid;
@@ -641,12 +641,12 @@ html.dark[data-mode="mgmt"] {
     padding-right: 5%;
   }
   .portfolio-section {
-    padding-block: 96px;
+    padding-block: 64px;
   }
   .section-top {
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 20px;
-    margin-bottom: 56px;
+    margin-bottom: 40px;
   }
   .about-grid {
     grid-template-columns: 1.1fr 1fr;
@@ -1841,16 +1841,16 @@ main p:not(.t-meta) {
 }
 @media (max-width: 639px) {
   .portfolio-hero:not(.portfolio-cover) { min-height: 38rem; padding-bottom: 0; }
-  .hero-name-layer { align-items: center; padding: 4.5rem 1.25rem 0; }
-  .hero-mega-word { font-size: clamp(2.5rem, 11.2vw, 3.8rem); letter-spacing: -0.065em; }
+  .hero-name-layer { align-items: center; padding: 5.25rem 1.25rem 0; }
+  .hero-mega-word { font-size: clamp(2.85rem, 12.8vw, 4.1rem); letter-spacing: -0.065em; }
   .hero-tagline {
     max-width: 38ch;
-    margin-top: 0.45rem;
-    font-size: 0.78rem;
-    line-height: 1.4;
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.42;
   }
   .hero-portrait-eng,
-  .hero-portrait-mgmt { height: 54svh; }
+  .hero-portrait-mgmt { height: 64svh; bottom: 2.25rem; }
   .portfolio-hero:not(.portfolio-cover) .hero-hud {
     position: absolute;
     inset: auto 0 0 0;
@@ -1858,8 +1858,8 @@ main p:not(.t-meta) {
     grid-template-areas: "kicker" "lead" "actions";
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
-    padding: 2.25rem 1.25rem 1.35rem;
-    background: linear-gradient(to top, var(--background) 68%, color-mix(in oklab, var(--background) 82%, transparent) 88%, transparent 100%);
+    padding: 2.5rem 1.25rem 1.35rem;
+    background: linear-gradient(to top, var(--background) 68%, color-mix(in oklab, var(--background) 84%, transparent) 88%, transparent 100%);
   }
   .portfolio-hero .hero-hud-lead { font-size: 0.9rem; line-height: 1.45; }
   .hero-scroll-cue { display: none; }
