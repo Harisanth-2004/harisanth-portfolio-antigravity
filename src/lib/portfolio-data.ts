@@ -184,24 +184,80 @@ export const CONTENT: Record<Mode, ModeContent> = {
     education: EDUCATION,
     experience: [
       {
-        id: "industrial",
-        title: "Industrial Internships",
-        org: "Cochin Shipyard Ltd · KEL, Mamala · KSEB, Mattanchery · FACT",
+        id: "cochin-shipyard",
+        title: "Industrial Intern",
+        org: "Cochin Shipyard Ltd",
+        location: "Kochi, Kerala",
         date: "2024 — 2025",
         summary:
-          "Hands-on training across power distribution, electrical manufacturing, high-voltage systems and shipbuilding.",
+          "Shipbuilding, dry docks, power substations, and marine electrical systems, with research exposure to solar boats and Water Metro initiatives.",
         details: [
-          "FACT — Training in high-voltage substations and protection, industrial motors, power-factor correction and capacitor banks, electrical safety, and power purchase and billing. Observed ELCB operation and a 3.3 kV motor test.",
-          "KSEB — Exposure to electricity distribution, SCADA, substations and reading single-line diagrams.",
-          "KEL, Mamala — Transformer manufacturing, quality checks, and ceramic and oil insulation.",
-          "Cochin Shipyard Ltd — Ship repair, bilge pumps, dry docks, power substations and shipbuilding, with research exposure to solar boats and Water Metro initiatives.",
+          "Exposed to ship repair operations, bilge pumps, dry docks, and power substations.",
+          "Gained research exposure to solar boats and Water Metro initiatives.",
+        ],
+        skills: [
+          "Power substations",
+          "Shipbuilding & dry docks",
+          "Bilge pump systems",
+          "Solar & Water Metro initiatives",
+        ],
+      },
+      {
+        id: "kel-mamala",
+        title: "Industrial Intern",
+        org: "Kerala Electrical & Allied Engineering Co. Ltd (KEL)",
+        location: "Mamala, Ernakulam, Kerala",
+        date: "2024 — 2025",
+        summary:
+          "Transformer manufacturing, quality checks, and ceramic and oil insulation processes.",
+        details: [
+          "Observed transformer manufacturing workflows on the shop floor.",
+          "Studied transformer quality checks along with ceramic and oil insulation.",
+        ],
+        skills: [
+          "Transformer manufacturing",
+          "Quality checks",
+          "Ceramic & oil insulation",
+        ],
+      },
+      {
+        id: "kseb-mattanchery",
+        title: "Industrial Intern",
+        org: "Kerala State Electricity Board (KSEB)",
+        location: "Mattanchery, Kochi, Kerala",
+        date: "2024 — 2025",
+        summary:
+          "Electricity distribution networks, substations, SCADA monitoring, and reading single-line diagrams.",
+        details: [
+          "Gained exposure to electricity distribution networks and substation operations.",
+          "Studied SCADA monitoring and reading substation single-line diagrams.",
+        ],
+        skills: [
+          "Electricity distribution",
+          "SCADA",
+          "Substations",
+          "Single-line diagrams",
+        ],
+      },
+      {
+        id: "fact",
+        title: "Industrial Intern",
+        org: "Fertilisers and Chemicals Travancore (FACT)",
+        location: "Kochi, Kerala",
+        date: "2024 — 2025",
+        summary:
+          "High-voltage substations and protection, industrial motors, power-factor correction, electrical safety, and power purchase and billing.",
+        details: [
+          "Trained in high-voltage substations and protection, industrial motors, power-factor correction, and capacitor banks.",
+          "Covered electrical safety practices as well as power purchase and billing.",
+          "Observed ELCB operation and a 3.3 kV motor test.",
         ],
         skills: [
           "High-voltage systems & protection",
-          "Power distribution",
-          "SCADA & single-line diagrams",
-          "Transformer quality checks",
-          "Electrical safety",
+          "3.3 kV motor testing",
+          "Power-factor correction",
+          "Electrical safety & ELCB",
+          "Power purchase & billing",
         ],
       },
     ],
