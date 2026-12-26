@@ -672,22 +672,56 @@ export function Sections() {
                 <p className="t-body text-muted-foreground">
                   {project.summary}
                 </p>
-                {project.points.length > 0 && (
-                  <ol className="mt-6 space-y-3">
-                    {project.points.map((point, n) => (
-                      <li
-                        key={point}
-                        className="flex gap-4 border-t border-border pt-3 text-sm"
-                      >
-                        <span className="t-meta text-signal">
-                          {String(n + 1).padStart(2, "0")}
-                        </span>
-                        {point}
-                      </li>
-                    ))}
-                  </ol>
+                {project.id === "customer-profiling" ? (
+                  <Accordion
+                    type="single"
+                    collapsible
+                    className="mt-5 border-t border-border"
+                  >
+                    <AccordionItem value="details" className="border-b-0">
+                      <AccordionTrigger className="py-3.5 text-sm font-medium hover:no-underline">
+                        View project details ({project.points.length})
+                      </AccordionTrigger>
+                      <AccordionContent className="pb-1 pt-2">
+                        {project.points.length > 0 && (
+                          <ol className="space-y-3">
+                            {project.points.map((point, n) => (
+                              <li
+                                key={point}
+                                className="flex gap-4 border-t border-border pt-3 text-sm"
+                              >
+                                <span className="t-meta text-signal">
+                                  {String(n + 1).padStart(2, "0")}
+                                </span>
+                                {point}
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+                        <SkillEvidence skills={project.skills} />
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                ) : (
+                  <>
+                    {project.points.length > 0 && (
+                      <ol className="mt-6 space-y-3">
+                        {project.points.map((point, n) => (
+                          <li
+                            key={point}
+                            className="flex gap-4 border-t border-border pt-3 text-sm"
+                          >
+                            <span className="t-meta text-signal">
+                              {String(n + 1).padStart(2, "0")}
+                            </span>
+                            {point}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                    <SkillEvidence skills={project.skills} />
+                  </>
                 )}
-                <SkillEvidence skills={project.skills} />
               </div>
             </article>
           ))}
